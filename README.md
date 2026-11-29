@@ -23,8 +23,19 @@
 - [x] **Gap-Free Removal**: Deletes records by ID and shifts remaining elements left.
 - [x] **Text Persistence (`livros.txt`)**: Semicolon-delimited (`;`) parsing via `strtok` (supports `\r\n` and `\n`).
 - [x] **Collection Reports**: Total count, oldest/newest books, and per-category breakdown (`calloc`).
-- [ ] **Binary Persistence (`livros.data`)**: Direct memory dump/load (`fwrite` / `fread`).
+- [x] **Binary Persistence (`livros.dat`)**: Direct memory dump/load (`fwrite` / `fread`).
 - [ ] **Bonus Enhancements**: User login (`usuarios.txt`) and `.csv` report export.
+
+---
+
+## 🚀 Compilation & Execution
+
+```bash
+make                   # Compile
+./bibliotecalms        # Linux / macOS
+bibliotecalms.exe      # Windows
+make clean             # Remove binaries and object files
+```
 
 ---
 
@@ -46,24 +57,13 @@ library-management-system/
 ├── data/                  
 │   ├── title.txt          # Startup ASCII banner
 │   ├── livros.txt         # Text database (ID;Title;Author;Year;Category)
-│   └── livros.data        # Binary database
+│   └── livros.dat        # Binary database
 ├── Makefile               # Build & cleanup rules
 └── README.md              # Documentation
 ```
 
 > [!NOTE]
 > **Database Format (`data/livros.txt`):** `1;Crime e Castigo;Fiódor Dostoiévski;1866;Romance Psicológico`
-
----
-
-## 🚀 Compilation & Execution
-
-```bash
-make                   # Compile
-./bibliotecalms        # Linux / macOS
-bibliotecalms.exe      # Windows
-make clean             # Remove binaries and object files
-```
 
 ---
 
@@ -76,10 +76,11 @@ make clean             # Remove binaries and object files
 | **`[3]`** | **Search Books** | Case-insensitive partial match (Title, Author, Category) | ✅ |
 | **`[4]`** | **Remove Book** | Deletes by ID and shifts elements left | ✅ |
 | **`[5]`** | **Save to Text** | Exports catalog to `data/livros.txt` | ✅ |
-| **`[6]`** | **Save to Binary** | Exports raw struct array to `data/livros.data` | 🚧 |
+| **`[6]`** | **Save to Binary** | Exports raw struct array to `data/livros.dat` | ✅ |
 | **`[7]`** | **Load from Text** | Resets memory and reloads `data/livros.txt` | ✅ |
-| **`[8]`** | **Generate Reports** | Total count, oldest/newest book, and category breakdown | ✅ |
-| **`[9]`** | **Exit** | Prompts to save before freeing memory (`liberar`) | 🚧 *(Text save only)* |
+| **`[8]`** | **Load from Binary** | Resets memory and reloads `data/livros.dat` | ✅ |
+| **`[9]`** | **Generate Reports** | Total count, oldest/newest book, and category breakdown | ✅ |
+| **`[10]`** | **Exit** | Prompts to save before freeing memory (`liberar`) | ✅ |
 
 ---
 
