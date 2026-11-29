@@ -32,8 +32,9 @@
 
 ```bash
 make                   # Compile
-./bibliotecalms        # Linux / macOS
-bibliotecalms.exe      # Windows
+
+./bibliotecalms        # Linux / macOS or 'bibliotecalms.exe' on windows
+
 make clean             # Remove binaries and object files
 ```
 
@@ -63,7 +64,7 @@ library-management-system/
 ```
 
 > [!NOTE]
-> **Database Format (`data/livros.txt`):** `1;Crime e Castigo;Fiódor Dostoiévski;1866;Romance Psicológico`
+> **Database Format (data/livros.txt):** `1;Crime e Castigo;Fiódor Dostoiévski;1866;Romance Psicológico`
 
 ---
 
