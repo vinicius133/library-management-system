@@ -5,6 +5,7 @@
 #include "livro.h"
 #include "vetor.h"
 
+// Salvar e carregar de arquivo de texto /////////////////////////////////////////////////////
 int salvar_texto(const VetorLivros *v){         //usa const 
     FILE *fp = fopen(TXT, "w");     //abre o arquivo de texto usando o alias setado no .h em modo de escrita
     if (fp == NULL) {
@@ -53,4 +54,23 @@ int carregar_texto(VetorLivros *v){
 
     fclose(fp);
     return 1;           //retorna 1 se a função for executada com êxito
+}
+
+
+// Salvar e carregar de arquivo binário //////////////////////////////////////////////////////
+int salvar_binario(const VetorLivros *v){
+    FILE *fp = fopen(BIN, "wb");
+    if (fp == NULL) {
+        return 0;           //retorna 0 se não conseguir abrir o arquivo para escrever
+    }
+
+    if (v->tamanho > 0) {
+        fwrite(v->livros, sizeof(livro), v->tamanho, fp);
+    } else{
+        printf("Erro! Nenhum livro para salvar.\n");
+        return 0;       //retorna 0 se não houver nenhum livro para escrever
+    }
+
+    fclose(fp);
+    return 1;
 }

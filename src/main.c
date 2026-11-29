@@ -187,6 +187,12 @@ int main(){
                 // Salvar em binario
                 limpar_tela();
 
+                if(salvar_binario(&biblioteca) == 1){
+                    printf("Arquivo binário salvo com sucesso!\n");
+                } else{
+                    printf("Não foi possível salvar no arquivo.\n");
+                };
+
                 pausar_tela();
                 break;
 
@@ -239,10 +245,14 @@ int main(){
                         };
                         
                         executando = 0;
-
                     } else if (escolha == 2) {
-                        //função
-                        printf("Salvando em arquivo binário\n");
+                        
+                        if(salvar_binario(&biblioteca) == 1){
+                            printf("Arquivo binário salvo com sucesso!\n");
+                        } else{
+                            printf("Não foi possível salvar no arquivo.\n");
+                        };
+
                         executando = 0;
                     } else {
                         printf("Opção inválida! Retornando ao menu.\n");
