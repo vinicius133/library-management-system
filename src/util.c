@@ -15,10 +15,10 @@ void limpar_espacos(char *str){
     int j = 0; // índice de escrita
     int espaco_anterior = 1;
 
-    while (str[i] != '\0') {
-        if (str[i] == ' ' || str[i] == '\t') {
-            if (!espaco_anterior) {
-                str[j++] = ' ';
+    while (str[i] != '\0') {            //percorre toda a string
+        if (str[i] == ' ' || str[i] == '\t') {          //checa se a letra é um espaço ou uma tabulação
+            if (!espaco_anterior) { 
+                str[j++] = ' ';         //se o caracter passado não for um espaço 
                 espaco_anterior = 1;
             }
         } else {

@@ -40,11 +40,28 @@ int main(){
 
     VetorLivros biblioteca;             //reservando a biblioteca na memória
     inicializar(&biblioteca, 10);       //aloca o espaço inicial da biblioteca para 10 livros
-    carregar_texto(&biblioteca);           //carrega dados do arquivo de texto ao iniciar
-    
+
+
+    int origem_dados = 0; // 0 = vazio, 1 = .dat, 2 = .txt
+
+    if (carregar_binario(&biblioteca) == 1) {
+        origem_dados = 1;
+    } else if (carregar_texto(&biblioteca) == 1) {
+        origem_dados = 2;
+    }
+
     int escolha, ch, executando = 1;
-    do{
+    do {
         limpar_tela();
+
+        if (origem_dados == 1) {
+            printf("[Info] Dados carregados automaticamente de livros.dat\n");
+            origem_dados = 0; //zera pra não aparecer toda hora
+        } else if (origem_dados == 2) {
+            printf("[Info] Dados carregados automaticamente de livros.txt\n");
+            origem_dados = 0;
+        }
+
         FILE *title = fopen("data/title.txt", "r");             //tenta abrir o arquivo de título no modo leitura
         if (title == NULL){ 
             printf("Aviso: Não foi possível carregar title.txt (%s)\n", strerror(errno));           //se não conseguir abrir dá esse aviso e detalha o erro com strerror
@@ -55,13 +72,13 @@ int main(){
             fclose(title);
         }
 
-        printf("\n╔═════                                                                 ═════╗\n");
-        printf("║                         SISTEMA DE BIBLIOTECA                             ║\n");
-        printf("╠═══════════════════════════════════════════════════════════════════════════╣\n");
-        printf("║  [1] Cadastrar livro       [4] Remover livro por ID [7] Carregar de texto ║\n");
-        printf("║  [2] Listar livros         [5] Salvar em texto      [8] Carregar binário  ║\n");
-        printf("║  [3] Buscar livros         [6] Salvar em binário    [9] Gerar relatório   ║\n");
-        printf("╚═══════════════════════════════╡ [0] Sair ╞════════════════════════════════╝\n");
+        printf("\n╔═════                                                          ═════╗\n");
+        printf("║                        SISTEMA DE BIBLIOTECA                       ║\n");
+        printf("╠════════════════════════════════════════════════════════════════════╣\n");
+        printf("║ [1] Cadastrar livro [4] Remover livro por ID [7] Carregar de texto ║\n");
+        printf("║ [2] Listar livros   [5] Salvar em texto      [8] Carregar binário  ║\n");
+        printf("║ [3] Buscar livros   [6] Salvar em binário    [9] Gerar relatório   ║\n");
+        printf("╚════════════════════════════╡ [0] Sair ╞════════════════════════════╝\n");
         printf("\nEscolha uma opção: ");
 
         escolha = ler_inteiro();
@@ -215,7 +232,13 @@ int main(){
                 // carregar de binário
                 limpar_tela();
 
-                
+                liberar(&biblioteca);
+                inicializar(&biblioteca, 10);
+                if (carregar_binario(&biblioteca) == 1) {
+                    printf("Dados carregados. (total: %d livros)\n", biblioteca.tamanho);
+                } else {
+                    printf("Falha ao abrir o arquivo de dados.\n");
+                }
 
                 pausar_tela();
                 break;

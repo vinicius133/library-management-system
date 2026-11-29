@@ -11,5 +11,6 @@ int carregar_texto(VetorLivros *v);
 
 // Salvar e carregar de arquivo binário //////////////////////////////////////////////////////
 int salvar_binario(const VetorLivros *v);
+int carregar_binario(VetorLivros *v);
 
 #endif
