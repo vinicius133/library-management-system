@@ -46,9 +46,12 @@ int main(){
 
     if (carregar_binario(&biblioteca) == 1) {
         origem_dados = 1;
-    } else if (carregar_texto(&biblioteca) == 1) {
+    } else if (carregar_texto(&biblioteca) == 1) {          //feito assim para que o aviso apareça uma vez apenas e dentro do loop para não ser limpo antes
         origem_dados = 2;
-    }           //feito assim para que o aviso apareça uma vez apenas e dentro do loop para não ser limpo antes
+    } else if (carregar_texto(&biblioteca) == 0 && carregar_binario(&biblioteca) == 0){
+        origem_dados = 3;
+    }
+
 
     int escolha, ch, executando = 1;
     do {
@@ -59,6 +62,9 @@ int main(){
             origem_dados = 0; //zera pra não aparecer toda hora
         } else if (origem_dados == 2) {
             printf("[Info] Dados carregados automaticamente de livros.txt\n");
+            origem_dados = 0;
+        } else if (origem_dados == 3) {
+            printf("[Info] Não foi possível carregar os dados dos arquivos\n");
             origem_dados = 0;
         }
 
@@ -246,7 +252,24 @@ int main(){
             case 9:
                 // Relatorios
                 limpar_tela();
+
                 gerar_relatorios(&biblioteca);
+
+                printf("\nDeseja exportar esse relatório para CSV?\n1 - Sim\n2 - Não\n");
+                escolha = ler_inteiro();
+
+                if (escolha == 1) {
+                        if (relatorio_csv(&biblioteca) == 1) {
+                            printf("\nRelatório exportado com sucesso para data/relatorio.csv!\n");
+                        } else {
+                            printf("\nNão foi possível exportar o relatório (acervo vazio ou erro no arquivo).\n");
+                        }
+                     /////////////////////////////////??????????????????????????????????
+                    } else if (escolha == 2) {
+                        break;
+                    } else {
+                        printf("Opção inválida! Retornando ao menu.\n");
+                    }
 
                 pausar_tela();
                 break;

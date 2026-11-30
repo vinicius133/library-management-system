@@ -1,0 +1,37 @@
+﻿RELATÓRIO DO ACERVO DA BIBLIOTECA
+MÉTRICA;VALOR
+Total de livros;14
+Livro mais antigo;Orgulho e Preconceito (1813)
+Livro mais recente;O Nome do Vento (2007)
+
+DISTRIBUIÇÃO POR CATEGORIA
+CATEGORIA;QUANTIDADE
+Romance;1
+Terror Gótico;1
+Aventura;1
+Romance Psicológico;1
+Romance Realista;1
+Fantasia;3
+Fábula;1
+Sátira Política;1
+Ficção Distópica;1
+Ficção Científica;1
+Realismo Mágico;1
+Comédia;1
+
+ACERVO COMPLETO
+ID;TÍTULO;AUTOR;ANO;CATEGORIA
+7;Orgulho e Preconceito;Jane Austen;1813;Romance
+9;Frankenstein;Mary Shelley;1818;Terror Gótico
+777;O Conde de Monte Cristo;Alexandre Dumas;1846;Aventura
+1;Crime e Castigo;Fiódor Dostoiévski;1866;Romance Psicológico
+3;Dom Casmurro;Machado de Assis;1899;Romance Realista
+0;O Hobbit;J. R. R. Tolkien;1937;Fantasia
+6;O Pequeno Príncipe;Antoine de Saint-Exupéry;1943;Fábula
+10;A Revolução dos Bichos;George Orwell;1945;Sátira Política
+2;1984;George Orwell;1949;Ficção Distópica
+11;O Senhor dos Anéis: A Sociedade do Anel;J. R. R. Tolkien;1954;Fantasia
+4;Duna;Frank Herbert;1965;Ficção Científica
+5;Cem Anos de Solidão;Gabriel García Márquez;1967;Realismo Mágico
+51;Top 10 Piadas;Seu Zé;2002;Comédia
+8;O Nome do Vento;Patrick Rothfuss;2007;Fantasia
