@@ -12,4 +12,3 @@
 11;O Senhor dos Anéis: A Sociedade do Anel;J. R. R. Tolkien;1954;Fantasia
 7;Orgulho e Preconceito;Jane Austen;1813;Romance
 51;Top 10 Piadas;Seu Zé;2002;Comédia
-

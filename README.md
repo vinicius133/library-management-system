@@ -8,29 +8,35 @@
 </p>
 
 > **Final Capstone Project | Computer Programming I**  
-> A modular, terminal-based **Library Management System** built from scratch in C. Designed to apply core systems programming concepts such as dynamic heap allocation, recursive sorting, input buffer sanitization, and file persistence wrapped in a clean, cross-platform UTF-8 command-line interface.
+> Modular terminal-based **Library Management System** written in C, featuring dynamic heap allocation, recursive Merge Sort, input sanitization, and file persistence in a cross-platform UTF-8 CLI.
 
 ---
 
 ## ✨ Feature Roadmap
 
-- [x] **Cross-Platform UTF-8 Engine**: Automatic console encoding setup for Windows (`SetConsoleCP` / `SetConsoleOutputCP`) and Linux (`setlocale`), ensuring proper rendering of accented characters.
-- [x] **Dynamic Array (`VetorLivros`)**: Starts with capacity for 10 books (`malloc`) and automatically doubles its capacity (`realloc`) as the catalog grows, freeing all memory (`free`) safely upon exit.
-- [x] **Custom CLI & Splash Banner**: Box-drawn terminal interface paired with an external ASCII header loaded at runtime (`data/title.txt`).
-- [x] **Input Sanitization & Validation**: Safe string and integer readers (`ler_string`, `ler_inteiro`) that clear leftover newline characters (`limpar_buffer`), removes extra whitespace (`limpar_espacos`), and block duplicate book IDs.
-- [x] **Recursive Merge Sort (`O(n log n)`)**: Alphabetical sorting by **Title** (`strcmp`) or chronological sorting by **Year** when listing the catalog.
-- [x] **Case-Insensitive Substring Search**: Partial text matching (`tolower` + `strstr`) across **Title**, **Author**, and **Category**.
-- [x] **Gap-Free Removal**: Deletes records by ID and shifts subsequent elements left to keep memory contiguous.
-- [x] **Plain-Text Persistence (`livros.txt`)**: Automatic startup loading and manual save/reload using semicolon-delimited parsing (`strtok`).
-- [x] **Collection Statistics Report**: Displays total book count, oldest/newest titles, and dynamic per-category counts without duplicate labels (`calloc`).
-- [ ] **Binary Persistence (`livros.data`)**: Direct memory dump/load using `fwrite` and `fread`.
-- [ ] **Bonus Enhancements**: User login screen (`usuarios.txt`) and `.csv` report export.
+- [x] **Cross-Platform UTF-8**: Console encoding setup for Windows (`SetConsoleCP`) and Linux (`setlocale`).
+- [x] **Dynamic Array (`VetorLivros`)**: Initial capacity of 10 (`malloc`), auto-doubling via `realloc`, and safe cleanup (`free`).
+- [x] **Custom CLI & Splash Banner**: Box-drawn terminal UI with runtime ASCII header (`data/title.txt`).
+- [x] **Input Sanitization**: Safe readers (`ler_string`, `ler_inteiro`) with buffer/whitespace cleanup (`limpar_buffer`, `limpar_espacos`) and duplicate ID blocking.
+- [x] **Recursive Merge Sort (`O(n log n)`)**: Sorts catalog by **Title** (`strcmp`) or **Year** using temporary heap buffers.
+- [x] **Case-Insensitive Search**: Substring matching (`tolower` + `strstr`) across **Title**, **Author**, and **Category**.
+- [x] **Gap-Free Removal**: Deletes records by ID and shifts remaining elements left.
+- [x] **Text Persistence (`livros.txt`)**: Semicolon-delimited (`;`) parsing via `strtok` (supports `\r\n` and `\n`).
+- [x] **Collection Reports**: Total count, oldest/newest books, and per-category breakdown (`calloc`).
+- [x] **Binary Persistence (`livros.dat`)**: Direct memory dump/load (`fwrite` / `fread`).
+- [ ] **Bonus Enhancements**: User login (`usuarios.txt`) and `.csv` report export.
 
 ---
 
-* **Smart Memory Growth (`vetor.c`)**: `VetorLivros` holds a pointer to a `livro` array, its active count (`tamanho`), and its allocated limit (`capacidade`). When `tamanho == capacidade`, `cadastrar_livro()` doubles the allocated block via `realloc`, avoiding frequent system calls.
-* **Divide-and-Conquer Sorting (`merge_sort_rec`)**: To sort books the array is recursively split into halves and merged back in order using temporary heap buffers (`E` and `D`), which are immediately freed afterward.
-* **Bulletproof Terminal Input (`util.c`)**: Standard `scanf` calls often leave stray `\n` characters in `stdin` or fail on invalid text. Every input passes through `limpar_buffer()` and `limpar_espacos()`, preventing infinite loops and messy formatting.
+## 🚀 Compilation & Execution
+
+```bash
+make                   # Compile
+
+./bibliotecalms        # Linux / macOS or 'bibliotecalms.exe' on windows
+
+make clean             # Remove binaries and object files
+```
 
 ---
 
@@ -40,47 +46,25 @@
 library-management-system/
 ├── include/               
 │   ├── livro.h            # Book struct (id, titulo, autor, ano, categoria) & display
-│   ├── vetor.h            # Dynamic vector lifecycle, search, Merge Sort & reports
+│   ├── vetor.h            # Dynamic vector, search, Merge Sort & reports
 │   ├── arquivo.h          # File path macros & persistence prototypes
-│   └── util.h             # Buffer cleanup, whitespace trimming & safe input helpers
+│   └── util.h             # Buffer/whitespace cleanup & safe input helpers
 ├── src/                   
-│   ├── main.c             # UTF-8 setup, ASCII banner loader & main switch loop
+│   ├── main.c             # UTF-8 setup, banner loader & main loop
 │   ├── livro.c            # Book constructor & formatted card output
-│   ├── vetor.c            # Heap management, case-insensitive search & Merge Sort
-│   ├── arquivo.c          # Text file reader/writer 
-│   └── util.c             # Cross-platform screen clear/pause & input validation
+│   ├── vetor.c            # Heap management, search & Merge Sort
+│   ├── arquivo.c          # Text file reader/writer
+│   └── util.c             # Cross-platform clear/pause & input validation
 ├── data/                  
-│   ├── title.txt          # Startup ASCII art banner
-│   ├── livros.txt         # Human-readable database (ID;Title;Author;Year;Category)
-│   └── livros.data        # Binary database
-├── Makefile               # Automated build & cleanup rules
-└── README.md              # Project documentation
+│   ├── title.txt          # Startup ASCII banner
+│   ├── livros.txt         # Text database (ID;Title;Author;Year;Category)
+│   └── livros.dat        # Binary database
+├── Makefile               # Build & cleanup rules
+└── README.md              # Documentation
 ```
 
 > [!NOTE]
-> **Database File Format (`data/livros.txt`)**  
-> Records are stored one per line using `;` as a delimiter, automatically handling both Windows (`\r\n`) and Linux (`\n`) line endings:
-> ```text
-> 1;Crime e Castigo;Fiódor Dostoiévski;1866;Romance Psicológico
-> 0;O Hobbit;J. R. R. Tolkien;1937;Fantasia
-> ```
-
----
-
-## 🚀 Compilation & Execution
-
-### Using `Makefile` (Recommended)
-
-```bash
-
-make
-
-./bibliotecalms        # Linux / macOS
-bibliotecalms.exe      # Windows
-
-# Remove compiled object files and binaries
-make clean
-```
+> **Database Format (data/livros.txt):** `1;Crime e Castigo;Fiódor Dostoiévski;1866;Romance Psicológico`
 
 ---
 
@@ -88,15 +72,16 @@ make clean
 
 | Option | Feature | Implementation Details | Status |
 | :---: | :--- | :--- | :---: |
-| **`[1]`** | **Register Book** | Reads `ID`, `Title`, `Author`, `Year`, `Category`; blocks duplicate IDs 
-| **`[2]`** | **List Books** | Sorts via recursive **Merge Sort** by Title (A–Z) or Year (Ascending) 
-| **`[3]`** | **Search Books** | Case-insensitive partial match by Title, Author, or Category 
-| **`[4]`** | **Remove Book by ID** | Locates record by ID, deletes it and shifts remaining items left 
-| **`[5]`** | **Save to Text** | Exports full catalog to `data/livros.txt` 
-| **`[6]`** | **Save to Binary** | Exports raw struct array to `data/livros.data` | 🚧 Working on |
-| **`[7]`** | **Load from Text** | Resets memory and reloads records from `data/livros.txt` 
-| **`[8]`** | **Generate Reports** | Shows total count, oldest/newest book, and per-category breakdown 
-| **`[9]`** | **Exit** | Prompts to save changes before freeing heap memory (`liberar`) | 🚧 *(Text save only)* |
+| **`[1]`** | **Register Book** | Reads fields and blocks duplicate IDs | ✅ |
+| **`[2]`** | **List Books** | Recursive **Merge Sort** by Title (A–Z) or Year | ✅ |
+| **`[3]`** | **Search Books** | Case-insensitive partial match (Title, Author, Category) | ✅ |
+| **`[4]`** | **Remove Book** | Deletes by ID and shifts elements left | ✅ |
+| **`[5]`** | **Save to Text** | Exports catalog to `data/livros.txt` | ✅ |
+| **`[6]`** | **Save to Binary** | Exports raw struct array to `data/livros.dat` | ✅ |
+| **`[7]`** | **Load from Text** | Resets memory and reloads `data/livros.txt` | ✅ |
+| **`[8]`** | **Load from Binary** | Resets memory and reloads `data/livros.dat` | ✅ |
+| **`[9]`** | **Generate Reports** | Total count, oldest/newest book, and category breakdown | ✅ |
+| **`[10]`** | **Exit** | Prompts to save before freeing memory (`liberar`) | ✅ |
 
 ---
 
@@ -104,5 +89,5 @@ make clean
 
 Developed collaboratively for **Computer Programming I**:
 
-* **Vinícius ([@vinicius133](https://github.com/vinicius133))** — Main menu loop & UTF-8 terminal setup (`main`), safe input/buffer utilities (`util`), text/binary file persistence (`arquivo`), and build automation (`Makefile`).
-* **José ([@Devze2612](https://github.com/Devze2612))** — Book struct & formatting (`livro`), dynamic array memory management (`vetor`), recursive Merge Sort, substring search filters, and collection reports.
+* **Vinícius ([@vinicius133](https://github.com/vinicius133))** — Main loop & UTF-8 setup (`main`), input/buffer utilities (`util`), persistence (`arquivo`), and `Makefile`.
+* **José ([@Devze2612](https://github.com/Devze2612))** — Book struct & display (`livro`), dynamic array (`vetor`), Merge Sort, search filters, and reports.

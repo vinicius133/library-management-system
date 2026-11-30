@@ -5,6 +5,7 @@
 #include "livro.h"
 #include "vetor.h"
 
+// Salvar e carregar de arquivo de texto /////////////////////////////////////////////////////
 int salvar_texto(const VetorLivros *v){         //usa const 
     FILE *fp = fopen(TXT, "w");     //abre o arquivo de texto usando o alias setado no .h em modo de escrita
     if (fp == NULL) {
@@ -53,4 +54,36 @@ int carregar_texto(VetorLivros *v){
 
     fclose(fp);
     return 1;           //retorna 1 se a função for executada com êxito
+}
+
+
+// Salvar e carregar de arquivo binário //////////////////////////////////////////////////////
+int salvar_binario(const VetorLivros *v){
+    FILE *fp = fopen(BIN, "wb");            //abre o arquivo em modo de escrita em binário
+    if (fp == NULL) {
+        return 0;           //retorna 0 se não conseguir abrir o arquivo para escrever
+    }
+
+    if (v->tamanho > 0) {           //se houver livros
+        fwrite(v->livros, sizeof(livro), v->tamanho, fp);        //escreve os livros no arquiv
+    } else{
+        printf("Erro! Nenhum livro para salvar.\n");
+        return 0;       //retorna 0 se não houver nenhum livro para escrever
+    }
+
+    fclose(fp);
+    return 1;
+}
+
+
+int carregar_binario(VetorLivros *v){
+    FILE *fp = fopen(BIN, "rb");            //abre o arquivo em modo de leitura em binário
+
+    livro livro_temp;           //cria um struct de livro temporário
+    while(fread(&livro_temp, sizeof(livro), 1, fp) == 1){        //enquanto consegue ler 1 livro do arquivo e salvar no livro_temp
+        cadastrar_livro(v, livro_temp);         //grava na biblioteca o livro
+    }       //isso roda até o final do arquivo lendo todos os livros
+
+    fclose(fp);     //fecha o arquivo
+    return 1;       //retorna 1 se rodar com sucesso
 }
