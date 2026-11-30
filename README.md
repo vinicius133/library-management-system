@@ -81,7 +81,7 @@ library-management-system/
 | **`[7]`** | **Load from Text** | Resets memory and reloads `data/livros.txt` | ✅ |
 | **`[8]`** | **Load from Binary** | Resets memory and reloads `data/livros.dat` | ✅ |
 | **`[9]`** | **Generate Reports** | Total count, oldest/newest book, and category breakdown | ✅ |
-| **`[10]`** | **Exit** | Prompts to save before freeing memory (`liberar`) | ✅ |
+| **`[0]`** | **Exit** | Prompts to save before freeing memory (`liberar`) | ✅ |
 
 ---
 

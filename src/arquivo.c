@@ -59,17 +59,17 @@ int carregar_texto(VetorLivros *v){
 
 // Salvar e carregar de arquivo binário //////////////////////////////////////////////////////
 int salvar_binario(const VetorLivros *v){
+    if (v == NULL || v->tamanho == 0) {
+        printf("Erro! Nenhum livro para salvar.\n");
+        return 0;
+    }
+
     FILE *fp = fopen(BIN, "wb");            //abre o arquivo em modo de escrita em binário
     if (fp == NULL) {
         return 0;           //retorna 0 se não conseguir abrir o arquivo para escrever
     }
 
-    if (v->tamanho > 0) {           //se houver livros
-        fwrite(v->livros, sizeof(livro), v->tamanho, fp);        //escreve os livros no arquiv
-    } else{
-        printf("Erro! Nenhum livro para salvar.\n");
-        return 0;       //retorna 0 se não houver nenhum livro para escrever
-    }
+    fwrite(v->livros, sizeof(livro), v->tamanho, fp);
 
     fclose(fp);
     return 1;
@@ -78,6 +78,9 @@ int salvar_binario(const VetorLivros *v){
 
 int carregar_binario(VetorLivros *v){
     FILE *fp = fopen(BIN, "rb");            //abre o arquivo em modo de leitura em binário
+    if (fp == NULL) {
+        return 0;           //retorna 0 se não conseguir abrir o arquivo para ler
+    }
 
     livro livro_temp;           //cria um struct de livro temporário
     while(fread(&livro_temp, sizeof(livro), 1, fp) == 1){        //enquanto consegue ler 1 livro do arquivo e salvar no livro_temp
@@ -86,4 +89,67 @@ int carregar_binario(VetorLivros *v){
 
     fclose(fp);     //fecha o arquivo
     return 1;       //retorna 1 se rodar com sucesso
+}
+
+
+
+// relatório em CSV /////////////////////////////////////////////////
+int relatorio_csv(const VetorLivros *v){
+    if (v == NULL || v->tamanho == 0) {
+        return 0; // para não gerar relatório vazio
+    }
+
+    FILE *fp = fopen(CSV, "w");
+    if (fp == NULL) {
+        return 0;
+    }
+
+    // faz o Excel reconhecer UTF-8 automaticamente
+    fprintf(fp, "\xEF\xBB\xBF");
+
+    // mais antigo e mais recente usando a lógica do vetor.c
+    int idx_antigo = 0, idx_recente = 0;
+    for (int i = 1; i < v->tamanho; i++) {
+        if (v->livros[i].ano < v->livros[idx_antigo].ano) idx_antigo = i;
+        if (v->livros[i].ano > v->livros[idx_recente].ano) idx_recente = i;
+    }
+
+    fprintf(fp, "RELATÓRIO DO ACERVO DA BIBLIOTECA\n");
+    fprintf(fp, "MÉTRICA;VALOR\n");
+    fprintf(fp, "Total de livros;%d\n", v->tamanho);
+    fprintf(fp, "Livro mais antigo;%s (%d)\n", v->livros[idx_antigo].titulo, v->livros[idx_antigo].ano);
+    fprintf(fp, "Livro mais recente;%s (%d)\n\n", v->livros[idx_recente].titulo, v->livros[idx_recente].ano);
+
+    fprintf(fp, "DISTRIBUIÇÃO POR CATEGORIA\n");
+    fprintf(fp, "CATEGORIA;QUANTIDADE\n");
+
+    int *contado = (int *)calloc(v->tamanho, sizeof(int));
+    if (contado != NULL) {
+        for (int i = 0; i < v->tamanho; i++) {
+            if (contado[i] == 1) continue;
+            int qtd = 1;
+            for (int j = i + 1; j < v->tamanho; j++) {
+                if (strcmp(v->livros[i].categoria, v->livros[j].categoria) == 0) {
+                    qtd++;
+                    contado[j] = 1;
+                }
+            }
+            fprintf(fp, "%s;%d\n", v->livros[i].categoria, qtd);
+        }
+        free(contado);
+    }
+
+    fprintf(fp, "\nACERVO COMPLETO\n");
+    fprintf(fp, "ID;TÍTULO;AUTOR;ANO;CATEGORIA\n");
+    for (int i = 0; i < v->tamanho; i++) {
+        fprintf(fp, "%d;%s;%s;%d;%s\n",
+                v->livros[i].id,
+                v->livros[i].titulo,
+                v->livros[i].autor,
+                v->livros[i].ano,
+                v->livros[i].categoria);
+    }
+
+    fclose(fp);
+    return 1;
 }
