@@ -48,7 +48,7 @@ int main(){
         origem_dados = 1;
     } else if (carregar_texto(&biblioteca) == 1) {
         origem_dados = 2;
-    }
+    }           //feito assim para que o aviso apareça uma vez apenas e dentro do loop para não ser limpo antes
 
     int escolha, ch, executando = 1;
     do {
