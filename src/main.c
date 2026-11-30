@@ -48,7 +48,7 @@ int main(){
         origem_dados = 1;
     } else if (carregar_texto(&biblioteca) == 1) {          //feito assim para que o aviso apareça uma vez apenas e dentro do loop para não ser limpo antes
         origem_dados = 2;
-    } else if (carregar_texto(&biblioteca) == 0 && carregar_binario(&biblioteca) == 0){
+    } else{
         origem_dados = 3;
     }
 
@@ -130,7 +130,7 @@ int main(){
 
                 if (escolha_ordenar != 1 && escolha_ordenar != 2) {
                     printf("Opção inválida! Retornando ao menu.\n");
-                    limpar_tela();
+                    pausar_tela();
                     break;
                 }
 
@@ -188,6 +188,8 @@ int main(){
 
                 if(remover_livro(&biblioteca, id_remover) == 1){
                     printf("\nLivro removido com sucesso!\n");
+                } else{ 
+                    printf("\nErro: Livro com ID %d não encontrado.\n", id_remover); 
                 }
 
                 pausar_tela();
@@ -219,35 +221,65 @@ int main(){
                 pausar_tela();
                 break;
 
-            case 7:
+            case 7: {
                 // Carregar de texto
                 limpar_tela();
 
-                liberar(&biblioteca);
-                inicializar(&biblioteca, 10);
-                if (carregar_texto(&biblioteca) == 1) {
-                    printf("Dados carregados. (total: %d livros)\n", biblioteca.tamanho);
+                if (biblioteca.tamanho > 0) {
+                    printf("Aviso: Os %d livros atuais em memória serão substituídos.\n", biblioteca.tamanho);
+                    printf("Deseja continuar?\n1 - Sim\n2 - Não\n");
+                    if (ler_inteiro() != 1) {
+                        printf("Operação cancelada.\n");
+                        pausar_tela();
+                        break;
+                    }
+                }
+
+                VetorLivros temp;
+                inicializar(&temp, 10);
+
+                if (carregar_texto(&temp) == 1) {
+                    liberar(&biblioteca);
+                    biblioteca = temp; // Transfere o array dinâmico, tamanho e capacidade já carregados
+                    printf("Dados carregados com sucesso! (total: %d livros)\n", biblioteca.tamanho);
                 } else {
-                    printf("Falha ao abrir o arquivo de dados.\n");
+                    liberar(&temp);
+                    printf("Falha ao abrir o arquivo de texto. Os dados atuais foram mantidos.\n");
                 }
 
                 pausar_tela();
                 break;
+            }
 
-            case 8:
+            case 8: {
                 // carregar de binário
                 limpar_tela();
 
-                liberar(&biblioteca);
-                inicializar(&biblioteca, 10);
-                if (carregar_binario(&biblioteca) == 1) {
-                    printf("Dados carregados. (total: %d livros)\n", biblioteca.tamanho);
+                if (biblioteca.tamanho > 0) {
+                    printf("Aviso: Os %d livros atuais em memória serão substituídos.\n", biblioteca.tamanho);
+                    printf("Deseja continuar?\n1 - Sim\n2 - Não\n");
+                    if (ler_inteiro() != 1) {
+                        printf("Operação cancelada.\n");
+                        pausar_tela();
+                        break;
+                    }
+                }
+
+                VetorLivros temp;
+                inicializar(&temp, 10);
+
+                if (carregar_binario(&temp) == 1) {
+                    liberar(&biblioteca);
+                    biblioteca = temp;
+                    printf("Dados carregados com sucesso! (total: %d livros)\n", biblioteca.tamanho);
                 } else {
-                    printf("Falha ao abrir o arquivo de dados.\n");
+                    liberar(&temp);
+                    printf("Falha ao abrir o arquivo binário. Os dados atuais foram mantidos.\n");
                 }
 
                 pausar_tela();
                 break;
+            }
             
             case 9:
                 // Relatorios
@@ -264,7 +296,6 @@ int main(){
                         } else {
                             printf("\nNão foi possível exportar o relatório (acervo vazio ou erro no arquivo).\n");
                         }
-                     /////////////////////////////////??????????????????????????????????
                     } else if (escolha == 2) {
                         break;
                     } else {

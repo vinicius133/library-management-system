@@ -59,17 +59,17 @@ int carregar_texto(VetorLivros *v){
 
 // Salvar e carregar de arquivo binário //////////////////////////////////////////////////////
 int salvar_binario(const VetorLivros *v){
+    if (v == NULL || v->tamanho == 0) {
+        printf("Erro! Nenhum livro para salvar.\n");
+        return 0;
+    }
+
     FILE *fp = fopen(BIN, "wb");            //abre o arquivo em modo de escrita em binário
     if (fp == NULL) {
         return 0;           //retorna 0 se não conseguir abrir o arquivo para escrever
     }
 
-    if (v->tamanho > 0) {           //se houver livros
-        fwrite(v->livros, sizeof(livro), v->tamanho, fp);        //escreve os livros no arquiv
-    } else{
-        printf("Erro! Nenhum livro para salvar.\n");
-        return 0;       //retorna 0 se não houver nenhum livro para escrever
-    }
+    fwrite(v->livros, sizeof(livro), v->tamanho, fp);
 
     fclose(fp);
     return 1;

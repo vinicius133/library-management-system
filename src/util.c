@@ -45,13 +45,20 @@ void ler_string(char *destino, int tamanho) {
                 destino[strcspn(destino, "\n")] = '\0';
             }
 
-            limpar_espacos(destino); //já limpa os espaços automaticamente
+            limpar_espacos(destino); // já limpa os espaços automaticamente
 
-            if (destino[0] != '\0') {
-                return; //  sai do loop só se sobrou algum caractere válido
+            if (destino[0] == '\0') {
+                printf("Entrada vazia não permitida! Digite novamente: ");
+                continue;
             }
+
+            if (strchr(destino, ';') != NULL) {
+                printf("Caractere ';' não é permitido! Digite novamente: ");
+                continue;
+            }
+
+            return; // sai do loop só se não tiver vazio e não tiver ';'
         }
-        printf("Entrada vazia não permitida! Digite novamente: ");
     }
 }
 
