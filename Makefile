@@ -1,12 +1,12 @@
 #checa se tá rodando no windows
 ifeq ($(OS),Windows_NT)
 	EXEC = bibliotecalms.exe
-# função de apagar utilizando powershell para maior versatilidade com aviso caso os arquivos nao existam
-	CLEAN = powershell -NoProfile -Command "$$files = '$(OBJS)'.Split(' ') | Where-Object { Test-Path $$_ }; if ($$files) { Remove-Item -Force $$files; Write-Host 'Arquivos temporarios removidos.' } else { Write-Host 'Nada para limpar.' }"
+# função de apagar utilizando powershell para maior versatilidade
+	CLEAN = powershell -NoProfile -Command 'Remove-Item -Force -ErrorAction SilentlyContinue src/main.o, src/util.o, src/vetor.o, src/livro.o, src/arquivo.o, bibliotecalms.exe; Write-Host "Limpeza concluida."'
 # em caso de linux, macOS, etc
 else
 	EXEC = bibliotecalms
-	CLEAN = rm -f $(OBJS) && echo "Arquivos temporarios removidos."
+	CLEAN = rm -f $(OBJS) $(EXEC) && echo "Arquivos temporarios removidos."
 endif
 
 # define o compilador gcc
@@ -17,7 +17,7 @@ CFLAGS = -Wall -Wextra -Iinclude
 # lista dos arquivos objeto
 OBJS = src/main.o src/util.o src/vetor.o src/livro.o src/arquivo.o
 
-all: $(EXEC) clean
+all: $(EXEC)
 
 #  junta todos os .o no executável final
 $(EXEC): $(OBJS)

@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include "util.h"
 
-void limpar_buffer(){
+void limpar_buffer(void){
     int c;
     while ((c = getchar()) != '\n' && c != EOF);        // descarta os caracteres restantes do buffer até encontrar uma quebra de linha ou o fim da entrada.
 }
@@ -63,7 +63,7 @@ void ler_string(char *destino, int tamanho) {
 }
 
 
-int ler_inteiro() {
+int ler_inteiro(void) {
     int valor;
     while (1) {
         if (scanf("%d", &valor) == 1) {
@@ -75,12 +75,12 @@ int ler_inteiro() {
     }
 }
 
-void pausar_tela() {
+void pausar_tela(void) {
     printf("\nPressione Enter para continuar...");
     limpar_buffer(); // Reaproveita sua função que já espera até ler um '\n'!
 }
 
-void limpar_tela() {
+void limpar_tela(void) {
     #ifdef _WIN32
         system("cls");
     #else
