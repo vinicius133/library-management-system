@@ -99,6 +99,10 @@ int main(){
                 printf("\n--- Cadastrar Livro ---\n");
                 printf("ID: ");
                 id_cadastro = ler_inteiro();
+                while (id_cadastro <= 0) {
+                    printf("ID inválido! Digite um número maior que zero: ");
+                    id_cadastro = ler_inteiro();
+                }
 
                 printf("Título: ");
                 ler_string(titulo, 100);
@@ -108,6 +112,10 @@ int main(){
 
                 printf("Ano: ");
                 ano = ler_inteiro();
+                while (ano <= 0 || ano > 2026) {
+                    printf("Ano inválido! Digite um ano entre 1 e 2026: ");
+                    ano = ler_inteiro();
+                }
 
                 printf("Categoria: ");
                 ler_string(categoria, 50);
@@ -124,9 +132,8 @@ int main(){
             case 2:
                 // Listar livros
                 limpar_tela();
-                int escolha_ordenar = 0;
                 printf("1) Ordenar por título\n2) Ordenar por ano\n");
-                escolha_ordenar = ler_inteiro();
+                int escolha_ordenar = ler_inteiro();
 
                 if (escolha_ordenar != 1 && escolha_ordenar != 2) {
                     printf("Opção inválida! Retornando ao menu.\n");
@@ -134,15 +141,10 @@ int main(){
                     break;
                 }
 
-                if (biblioteca.tamanho == 0){
-                    printf("Nenhum livro cadastrado.\n");       //checagem de biblioteca vazia
-                } else{
-                    ordenar_livros(&biblioteca, escolha_ordenar);       //ordenação usando a função e o tipo de ordenação escolhido
-                    for (int i = 0; i < biblioteca.tamanho; i++){
-                        imprimir_livro(biblioteca.livros[i]);           //impressão dos livros já ordenados
-                        printf("\n------------------------\n");
-                    }
+                if (biblioteca.tamanho > 0){
+                    ordenar_livros(&biblioteca, escolha_ordenar);
                 }
+                listar_livros(&biblioteca);
 
                 pausar_tela();
                 break;
@@ -317,20 +319,23 @@ int main(){
                     if (escolha == 1) {
                         if(salvar_texto(&biblioteca) == 1){
                             printf("Arquivo de texto salvo com sucesso!\n");
+                            executando = 0;
                         } else{
-                            printf("Não foi possível salvar no arquivo.\n");
-                        };
+                            printf("Não foi possível salvar no arquivo. Retornando ao menu.\n");
+                            pausar_tela();
+                        }
                         
                         executando = 0;
                     } else if (escolha == 2) {
                         
                         if(salvar_binario(&biblioteca) == 1){
                             printf("Arquivo binário salvo com sucesso!\n");
+                            executando = 0;
                         } else{
-                            printf("Não foi possível salvar no arquivo.\n");
-                        };
+                            printf("Não foi possível salvar no arquivo. Retornando ao menu.\n");
+                            pausar_tela();
+                        }
 
-                        executando = 0;
                     } else {
                         printf("Opção inválida! Retornando ao menu.\n");
                         pausar_tela();

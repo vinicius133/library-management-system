@@ -1,12 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <errno.h>
 #include "arquivo.h"
 #include "livro.h"
 #include "vetor.h"
 
 // Salvar e carregar de arquivo de texto /////////////////////////////////////////////////////
 int salvar_texto(const VetorLivros *v){         //usa const 
+    if (v == NULL || v->tamanho == 0) {
+        printf("Erro! Nenhum livro para salvar.\n");            //para evitar com que o arquivo seja zerado
+        return 0;
+    }
+
     FILE *fp = fopen(TXT, "w");     //abre o arquivo de texto usando o alias setado no .h em modo de escrita
     if (fp == NULL) {
         return 0;           //retorna 0 se não conseguir abrir o arquivo para escrever
@@ -22,6 +28,8 @@ int salvar_texto(const VetorLivros *v){         //usa const
 
 
 int carregar_texto(VetorLivros *v){ 
+    if (v == NULL) return 0;
+
     FILE *fp = fopen(TXT, "r");             ////abre o arquivo de texto usando o alias setado no .h em modo de leitura
     if (fp == NULL) {
         return 0;           //retorna 0 se não conseguir abrir o arquivo para ler
@@ -43,12 +51,25 @@ int carregar_texto(VetorLivros *v){
 
         if (token_id != NULL && token_titulo != NULL && token_autor != NULL && token_ano != NULL && token_categoria != NULL) {      //garante q os 5 campos existam
 
-            int id  = atoi(token_id);
-            int ano = atoi(token_ano);      //conversão de texto para inteiro usando atoi pq tudo puxado de um txt é texto
+            limpar_espacos(token_id);
+            limpar_espacos(token_titulo);
+            limpar_espacos(token_autor);
+            limpar_espacos(token_ano);
+            limpar_espacos(token_categoria);
 
-            livro novo = criar_livros(id, token_titulo, token_autor, ano, token_categoria);         //cria um novo livro com as informações adquiridas
-            cadastrar_livro(v, novo);
+            char *end_id = NULL;
+            char *end_ano = NULL;
+            long id = strtol(token_id, &end_id, 10);
+            long ano = strtol(token_ano, &end_ano, 10);
 
+            if (*token_id != '\0' && *end_id == '\0' &&
+                *token_ano != '\0' && *end_ano == '\0' &&
+                id > 0 && ano > 0 &&
+                token_titulo[0] != '\0' && token_autor[0] != '\0' && token_categoria[0] != '\0') {
+
+                livro novo = criar_livros((int)id, token_titulo, token_autor, (int)ano, token_categoria);
+                cadastrar_livro(v, novo);
+            }
         }
     }
 
@@ -129,7 +150,7 @@ int relatorio_csv(const VetorLivros *v){
             if (contado[i] == 1) continue;
             int qtd = 1;
             for (int j = i + 1; j < v->tamanho; j++) {
-                if (strcmp(v->livros[i].categoria, v->livros[j].categoria) == 0) {
+                if (comparar_texto_ci(v->livros[i].categoria, v->livros[j].categoria) == 0) {
                     qtd++;
                     contado[j] = 1;
                 }
