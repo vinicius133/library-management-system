@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <errno.h>
+#include "util.h"
 #include "arquivo.h"
 #include "livro.h"
 #include "vetor.h"
@@ -125,7 +125,7 @@ int relatorio_csv(const VetorLivros *v){
         return 0;
     }
 
-    // faz o Excel reconhecer UTF-8 automaticamente
+    // faz o excel reconhecer UTF-8 automaticamente
     fprintf(fp, "\xEF\xBB\xBF");
 
     // mais antigo e mais recente usando a lógica do vetor.c
@@ -150,7 +150,7 @@ int relatorio_csv(const VetorLivros *v){
             if (contado[i] == 1) continue;
             int qtd = 1;
             for (int j = i + 1; j < v->tamanho; j++) {
-                if (comparar_texto_ci(v->livros[i].categoria, v->livros[j].categoria) == 0) {
+                if (strcmp(v->livros[i].categoria, v->livros[j].categoria) == 0) {           //(comparar_texto_ci(v->livros[i].categoria, v->livros[j].categoria) == 0)
                     qtd++;
                     contado[j] = 1;
                 }
@@ -174,3 +174,4 @@ int relatorio_csv(const VetorLivros *v){
     fclose(fp);
     return 1;
 }
+

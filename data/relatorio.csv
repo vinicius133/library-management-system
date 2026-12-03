@@ -6,48 +6,48 @@ Livro mais recente;O Nome do Vento (2007)
 
 DISTRIBUIÇÃO POR CATEGORIA
 CATEGORIA;QUANTIDADE
+Poesia Épica;1
 Romance;1
 Terror Gótico;1
 Aventura;2
+Romance Histórico;1
 Romance Psicológico;1
+Romance Gótico;1
+Terror;1
 Romance Realista;1
+Ficção Existencialista;1
+Ficção Distópica;2
 Fantasia;3
 Fábula;1
 Sátira Política;1
-Ficção Distópica;2
 Ficção Científica;3
 Realismo Mágico;1
-Comédia;1
-Ficção Existencialista;1
-Romance Gótico;1
-Terror;1
-Poesia Épica;1
-Romance Histórico;1
 Romance Filosófico;1
+Comédia;1
 
 ACERVO COMPLETO
 ID;TÍTULO;AUTOR;ANO;CATEGORIA
+15;A Divina Comédia;Dante Alighieri;1321;Poesia Épica
 7;Orgulho e Preconceito;Jane Austen;1813;Romance
 9;Frankenstein;Mary Shelley;1818;Terror Gótico
 777;O Conde de Monte Cristo;Alexandre Dumas;1846;Aventura
+16;Os Miseráveis;Victor Hugo;1862;Romance Histórico
 1;Crime e Castigo;Fiódor Dostoiévski;1866;Romance Psicológico
+17;A Ilha do Tesouro;Robert Louis Stevenson;1883;Aventura
+13;O Retrato de Dorian Gray;Oscar Wilde;1890;Romance Gótico
+14;Drácula;Bram Stoker;1897;Terror
 3;Dom Casmurro;Machado de Assis;1899;Romance Realista
+12;A Metamorfose;Franz Kafka;1915;Ficção Existencialista
+18;Admirável Mundo Novo;Aldous Huxley;1932;Ficção Distópica
 0;O Hobbit;J. R. R. Tolkien;1937;Fantasia
 6;O Pequeno Príncipe;Antoine de Saint-Exupéry;1943;Fábula
 10;A Revolução dos Bichos;George Orwell;1945;Sátira Política
 2;1984;George Orwell;1949;Ficção Distópica
+19;Fahrenheit 451;Ray Bradbury;1953;Ficção Científica
 11;O Senhor dos Anéis: A Sociedade do Anel;J. R. R. Tolkien;1954;Fantasia
 4;Duna;Frank Herbert;1965;Ficção Científica
 5;Cem Anos de Solidão;Gabriel García Márquez;1967;Realismo Mágico
-51;Top 10 Piadas;Seu Zé;2002;Comédia
-8;O Nome do Vento;Patrick Rothfuss;2007;Fantasia
-12;A Metamorfose;Franz Kafka;1915;Ficção Existencialista
-13;O Retrato de Dorian Gray;Oscar Wilde;1890;Romance Gótico
-14;Drácula;Bram Stoker;1897;Terror
-15;A Divina Comédia;Dante Alighieri;1321;Poesia Épica
-16;Os Miseráveis;Victor Hugo;1862;Romance Histórico
-17;A Ilha do Tesouro;Robert Louis Stevenson;1883;Aventura
-18;Admirável Mundo Novo;Aldous Huxley;1932;Ficção Distópica
-19;Fahrenheit 451;Ray Bradbury;1953;Ficção Científica
 20;O Guia do Mochileiro das Galáxias;Douglas Adams;1979;Ficção Científica
 21;Ensaio sobre a Cegueira;José Saramago;1995;Romance Filosófico
+51;Top 10 Piadas;Seu Zé;2002;Comédia
+8;O Nome do Vento;Patrick Rothfuss;2007;Fantasia
