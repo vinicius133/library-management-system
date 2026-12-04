@@ -1,5 +1,5 @@
-#ifndef UTIL_H
-#define UTIL_H
+#ifndef UTILS_H
+#define UTILS_H
 
 //funções de utilidade geral para o projeto
 void limpar_buffer(void);

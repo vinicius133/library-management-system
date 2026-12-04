@@ -1,3 +1,7 @@
+//o usuarios pode ser .dat?
+//'carregar os arquivos ao inicar' tem q ser só 1, ou os dois?
+// a struct tem q ter nome Livro ou pode ser livro
+
 // includes de sistema
 #include <stdio.h>
 #include <string.h>
@@ -9,7 +13,7 @@
 #include <locale.h>             //sendo usado para setar utf8
 
 //includes locais
-#include "util.h"
+#include "utils.h"
 #include "vetor.h"
 #include "livro.h"
 #include "arquivo.h"

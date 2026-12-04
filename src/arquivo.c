@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "util.h"
+#include "utils.h"
 #include "arquivo.h"
 #include "livro.h"
 #include "vetor.h"
@@ -204,7 +204,7 @@ int autenticar_usuario(void) {
     for (int tentativa = 1; tentativa <= 3; tentativa++) {
         limpar_tela();
         printf("  ╭────────────────────────────────────────────╮\n");
-        printf("  │        🔒 PORTAL DE ACESSO • LMS           │▒▒\n");
+        printf("  │        PORTAL DE ACESSO • LMS              │▒▒\n");
         printf("  │        Tentativa %d de 3                    │▒▒\n", tentativa);
         printf("  ╰────────────────────────────────────────────╯▒▒\n");
         printf("    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒\n\n");
