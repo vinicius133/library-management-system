@@ -27,15 +27,11 @@ int main(){
             printf("Erro ao configurar UTF-8.\n");
         }
     #endif      //tentativa de aplicação de UTF-8 para windows e linux
-    
 
-
-
-
-    // 1. Login    /////////////////////////////////////////////////////////////////////////////////////////////
-    
-
-
+    // 1. Login                 //autenticação. se voltar 0 é porque não autenticou aí fecha o programa, caso contrário só continua
+    if (autenticar_usuario() == 0) {
+        return 0;
+    }
 
 
     VetorLivros biblioteca;             //reservando a biblioteca na memória
@@ -78,14 +74,17 @@ int main(){
             fclose(title);
         }
 
-        printf("\n╔═════                                                          ═════╗\n");
-        printf("║                        SISTEMA DE BIBLIOTECA                       ║\n");
-        printf("╠════════════════════════════════════════════════════════════════════╣\n");
-        printf("║ [1] Cadastrar livro [4] Remover livro por ID [7] Carregar de texto ║\n");
-        printf("║ [2] Listar livros   [5] Salvar em texto      [8] Carregar binário  ║\n");
-        printf("║ [3] Buscar livros   [6] Salvar em binário    [9] Gerar relatório   ║\n");
-        printf("╚════════════════════════════╡ [0] Sair ╞════════════════════════════╝\n");
-        printf("\nEscolha uma opção: ");
+        printf("\n╭────────────────────────────────────────────╮\n");
+        printf("│           SISTEMA DE BIBLIOTECA • LMS      │▒▒\n");
+        printf("├────────────────────────────────────────────┤▒▒\n");
+        printf("│ [1] Cadastrar        [6] Salvar binário    │▒▒\n");
+        printf("│ [2] Listar           [7] Carregar texto    │▒▒\n");
+        printf("│ [3] Buscar           [8] Carregar binário  │▒▒\n");
+        printf("│ [4] Remover por ID   [9] Relatórios        │▒▒\n");
+        printf("│ [5] Salvar texto                           │▒▒\n");
+        printf("╰───────────────╡ [0] Sair ╞─────────────────╯▒▒\n");
+        printf("  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒\n");
+        printf("\n ▸ Escolha uma opção: ");
 
         escolha = ler_inteiro();
 

@@ -175,3 +175,76 @@ int relatorio_csv(const VetorLivros *v){
     return 1;
 }
 
+
+
+//autenticação de usuarios ///////////////////////////////////////////////
+int autenticar_usuario(void) {
+    FILE *fp = fopen(USERS, "rb");
+    if (fp == NULL) {                  
+        fp = fopen(USERS, "wb");        ////se nao conseguir abrir o arquivo tenta criar um novo
+        if (fp == NULL) {               //se nao conseguir criar printa a mensagem de erro e encerra
+            printf("Erro crítico: não foi possível criar %s.\n", USERS);
+            return 0;
+        }
+
+        Usuario padrao;     //declara uma struct de usuário
+        memset(&padrao, 0, sizeof(Usuario));           //zera todos os bytes do struct pra evitar gravar lixo de memoria
+        strcpy(padrao.login, "admin");                  //copia admin e 1234 pro login e pra senha do usuario padrao
+        strcpy(padrao.senha, "1234");
+
+        fwrite(&padrao, sizeof(Usuario), 1, fp);        //grava o bloco do usuario padrao no arquivo
+        fclose(fp);             
+    } else {                //fecha o arquivo em ambos os casos
+        fclose(fp);
+    }
+
+    char login_digitado[50];
+    char senha_digitada[50];
+
+    for (int tentativa = 1; tentativa <= 3; tentativa++) {
+        limpar_tela();
+        printf("  ╭────────────────────────────────────────────╮\n");
+        printf("  │        🔒 PORTAL DE ACESSO • LMS           │▒▒\n");
+        printf("  │        Tentativa %d de 3                    │▒▒\n", tentativa);
+        printf("  ╰────────────────────────────────────────────╯▒▒\n");
+        printf("    ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒\n\n");
+
+        printf(" ▸ Usuário : ");
+        ler_string(login_digitado, sizeof(login_digitado));
+                                                                //le ambos os campo usando ler_string
+        printf(" ▸ Senha   : ");
+        ler_string(senha_digitada, sizeof(senha_digitada));         
+
+
+        fp = fopen(USERS, "rb");
+        if (fp == NULL) {
+            printf("Erro ao abrir arquivo de usuários.\n");     //tenta abrir o arquivo de usuarios no modo de leitura binaria
+            return 0;
+        }
+
+        Usuario user_file;
+        int autenticado = 0;
+
+        while (fread(&user_file, sizeof(Usuario), 1, fp) == 1) {            //le o arquivo de usuarios ainda houver usuários
+            if (strcmp(login_digitado, user_file.login) == 0 && strcmp(senha_digitada, user_file.senha) == 0) {
+                autenticado = 1;                        //compara se o login e senha digitados sao iguais os do arquivo
+                break;
+            }
+        }
+        fclose(fp);
+
+        if (autenticado == 1) {
+            printf("\nAcesso liberado! Bem-vindo, %s.\n", login_digitado);
+            pausar_tela();                                                  
+            return 1;                                                     //se a autenticação for realizada com sucesso retorna 1 e sai da função
+        }
+
+        printf("\nUsuário ou senha incorretos!\n");
+        if (tentativa < 3) {                            //se tiver errado e ainda houver chances só pausa a tela e espera o enter pra tentar dnv
+            pausar_tela();
+        }
+    }
+
+    printf("\nLimite de tentativas excedido. Encerrando o sistema.\n");
+    return 0;
+}
