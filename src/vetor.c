@@ -1,183 +1,85 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h> // para strstr e strcmp nas buscas, no merge sort e no relatório
-#include <ctype.h>  // para tolower (deixar a busca sem frescura de maiuscula/minuscula)
 #include "vetor.h"
 
-// Prepara o vetor, alocando a memória inicial
+// Prepara o vetor alocando o bloco inicial de memória na Heap
 void inicializar(VetorLivros *v, int capacidade_inicial) {
-    // malloc reserva um bloco de memória para guardar os livros
-    v->livros = (livro *)malloc(capacidade_inicial * sizeof(livro));
-    
-    // Se malloc der NULL, significa que o computador ficou sem memória
+    v->livros = (Livro *)malloc(capacidade_inicial * sizeof(Livro));
+
+    // Se o malloc devolver NULL, faltou memória no sistema
     if (v->livros == NULL) {
         perror("Erro ao alocar memória");
-        exit(EXIT_FAILURE); // Encerra o programa se der pau
+        exit(EXIT_FAILURE); // encerra com segurança pra não usar ponteiro nulo
     }
-    
-    v->tamanho = 0;           
-    v->capacidade = capacidade_inicial; 
+
+    v->tamanho = 0;
+    v->capacidade = capacidade_inicial;
 }
 
-// Libera a memória pra nao dar pau
+// Devolve a memória alocada pro sistema operacional e zera os campos
 void liberar(VetorLivros *v) {
-    free(v->livros);    // Devolve a memória para o sistema operacional
-    v->livros = NULL;   // Remove o endereço para não tentar acessar memória liberada
-    v->tamanho = 0;     
-    v->capacidade = 0;  
+    free(v->livros);
+    v->livros = NULL; // evita ponteiro solto (dangling pointer) apontando pra memória já liberada
+    v->tamanho = 0;
+    v->capacidade = 0;
 }
 
-// Procura um livro pelo ID e fala onde ele está
-int buscar_por_id(VetorLivros *v, int id) {
-    // Percorre todos os livros que já foram cadastrados
-    for (int i = 0; i < v->tamanho; i++) {
-        // Se encontrar o ID que estamos procurando
-        if (v->livros[i].id == id) {
-            return i; // Retorna a posição do livro no vetor
-        }
-    }
-    return -1; // Retorna -1 se percorreu tudo e não achou nada
-}
-
-// Adiciona um novo livro ao vetor e se precisar aumenta ele
-int cadastrar_livro(VetorLivros *v, livro l) {
-    // verifica se ja tem um id ingual
+// Adiciona um novo livro ao vetor e dobra a capacidade com realloc se estiver cheio
+int cadastrar_livro(VetorLivros *v, Livro l) {
+    // Impede cadastro de ID repetido
     if (buscar_por_id(v, l.id) != -1) {
         printf("Erro: Já existe um livro cadastrado com o ID %d.\n", l.id);
-        return 0; // Retorna 0 avisando que não deu para cadastrar
+        return 0; // retorna 0 avisando que não cadastrou
     }
 
-    // Se o vetor estiver cheio ele dobra a capacidade
+    // Se atingiu o limite, dobra a capacidade pra reduzir chamadas de realloc
     if (v->tamanho == v->capacidade) {
-        int nova_capacidade = v->capacidade * 2; // Dobramos o espaço para eficiência
-        
-        // realloc tenta aumentar o bloco de memória atual
-        livro *temp = (livro *)realloc(v->livros, nova_capacidade * sizeof(livro));
-        
+        int nova_capacidade = v->capacidade * 2;
+
+        // Usa ponteiro temporário pra não perder os dados atuais caso o realloc falhe
+        Livro *temp = (Livro *)realloc(v->livros, nova_capacidade * sizeof(Livro));
+
         if (temp == NULL) {
             perror("Erro ao realocar memória");
-            return 0; // Falha na realocação
+            return 0;
         }
-        
-        v->livros = temp;                // Atualiza o ponteiro para o novo bloco
-        v->capacidade = nova_capacidade; // Atualiza o novo limite
+
+        v->livros = temp;
+        v->capacidade = nova_capacidade;
     }
 
-    // Adiciona o livro na posição livre
+    // Coloca o livro na próxima posição livre e incrementa o contador
     v->livros[v->tamanho] = l;
-    v->tamanho++; // Incrementa o tamanho para o próximo cadastro
-    
-    return 1; // Retorna 1 se não explodir
+    v->tamanho++;
+
+    return 1; // sucesso
 }
 
-// Remove um livro do vetor pelo ID e reorganiza os elementos
+// Remove um livro pelo ID e puxa os elementos da direita pra esquerda pra não deixar buraco
 int remover_livro(VetorLivros *v, int id) {
-    int index = buscar_por_id(v, id); // Busca o índice do livro
-    
+    int index = buscar_por_id(v, id);
+
     if (index == -1) {
-        return 0; // Livro não encontrado
+        return 0; // livro não encontrado
     }
-    
-    // Desloca todos os elementos à direita do índice removido para a esquerda pra não deixar buraco
+
+    // Desloca os elementos à direita uma casa pra esquerda fechando o espaço vazio
     for (int i = index; i < v->tamanho - 1; i++) {
         v->livros[i] = v->livros[i + 1];
     }
-    
-    v->tamanho--; // Decrementa o tamanho do vetor
-    return 1; // Sucesso
+
+    v->tamanho--;
+    return 1; // sucesso
 }
 
-
-
-// Função só pra comparar texto ignorando maiúscula/minúscula
-static int contem_texto(const char *texto, const char *busca) {
-    char texto_min[100];
-    char busca_min[100];
-    int i;
-
-    // joga tudo pra minúsculo pra comparar de boa
-    for (i = 0; texto[i] != '\0' && i < 99; i++) {
-        texto_min[i] = tolower((unsigned char)texto[i]);
-    }
-    texto_min[i] = '\0';
-
-    for (i = 0; busca[i] != '\0' && i < 99; i++) {
-        busca_min[i] = tolower((unsigned char)busca[i]);
-    }
-    busca_min[i] = '\0';
-
-    // strstr procura se 'busca_min' aparece em qualquer pedaço de 'texto_min'
-    return strstr(texto_min, busca_min) != NULL;
-    
-}
-
-// Lista todos os livros cadastrados no vetor
-void listar_livros(VetorLivros *v) {
-    if (v->tamanho == 0) {
-        printf("\nNenhum livro cadastrado ainda.\n");
-        return;
-    }
-
-    for (int i = 0; i < v->tamanho; i++) {
-        imprimir_livro(v->livros[i]);
-        printf("\n------------------------\n");
-    }
-}
-
-// Busca livros por pedaço do título (substring)
-void buscar_por_titulo(VetorLivros *v, const char *titulo) {
-    int achou = 0;
-    for (int i = 0; i < v->tamanho; i++) {
-        if (contem_texto(v->livros[i].titulo, titulo)) {
-            imprimir_livro(v->livros[i]);
-            printf("\n------------------------\n");
-            achou = 1;
-        }
-    }
-    if (!achou) {
-        printf("\nNenhum livro encontrado com o título \"%s\".\n", titulo);
-    }
-}
-
-// Busca livros pelo nome do autor
-void buscar_por_autor(VetorLivros *v, const char *autor) {
-    int achou = 0;
-    for (int i = 0; i < v->tamanho; i++) {
-        if (contem_texto(v->livros[i].autor, autor)) {
-            imprimir_livro(v->livros[i]);
-            printf("\n------------------------\n");
-            achou = 1;
-        }
-    }
-    if (!achou) {
-        printf("\nNenhum livro encontrado do autor \"%s\".\n", autor);
-    }
-}
-
-// Busca livros pela categoria
-void buscar_por_categoria(VetorLivros *v, const char *categoria) {
-    int achou = 0;
-    for (int i = 0; i < v->tamanho; i++) {
-        if (contem_texto(v->livros[i].categoria, categoria)) {
-            imprimir_livro(v->livros[i]);
-            printf("\n------------------------\n");
-            achou = 1;
-        }
-    }
-    if (!achou) {
-        printf("\nNenhum livro encontrado na categoria \"%s\".\n", categoria);
-    }
-}
-
-
-// Junta as duas metades já ordenadas de volta no vetor principal
-static void merge(livro *arr, int esq, int meio, int dir, int criterio) {
+// Junta as duas metades já ordenadas de volta no vetor principal (etapa de conquista do Merge Sort)
+static void merge(Livro *arr, int esq, int meio, int dir, int criterio) {
     int n1 = meio - esq + 1; // tamanho da metade esquerda
     int n2 = dir - meio;     // tamanho da metade direita
 
-    // aloca dois vetores temporários na Heap pra não perder os dados na hora de sobrescrever
-    livro *E = (livro *)malloc(n1 * sizeof(livro));
-    livro *D = (livro *)malloc(n2 * sizeof(livro));
+    // Aloca vetores temporários na Heap pra não sobrescrever os livros durante a comparação
+    Livro *E = (Livro *)malloc(n1 * sizeof(Livro));
+    Livro *D = (Livro *)malloc(n2 * sizeof(Livro));
 
     if (E == NULL || D == NULL) {
         perror("Erro ao alocar memória no merge sort");
@@ -186,23 +88,23 @@ static void merge(livro *arr, int esq, int meio, int dir, int criterio) {
         return;
     }
 
-    // copia os livros pros vetores temporários
+    // Copia as duas metades pros vetores temporários
     for (int i = 0; i < n1; i++) E[i] = arr[esq + i];
     for (int j = 0; j < n2; j++) D[j] = arr[meio + 1 + j];
 
     int i = 0, j = 0, k = esq;
 
-    // vai comparando um da esquerda com um da direita e jogando o menor pro vetor original
+    // Compara um da esquerda com um da direita e joga o menor pro vetor original
     while (i < n1 && j < n2) {
         int esquerda_vem_primeiro = 0;
 
         if (criterio == 1) {
-            // ordena por título (A-Z) usando strcmp
-            if (strcmp(E[i].titulo, D[j].titulo) <= 0) {
+            // Ordena por título (A-Z) ignorando maiúsculas/minúsculas e acentos
+            if (comparar_texto_ci(E[i].titulo, D[j].titulo) <= 0) {
                 esquerda_vem_primeiro = 1;
             }
         } else {
-            // ordena por ano (crescente)
+            // Ordena por ano (mais antigo pro mais novo)
             if (E[i].ano <= D[j].ano) {
                 esquerda_vem_primeiro = 1;
             }
@@ -218,7 +120,7 @@ static void merge(livro *arr, int esq, int meio, int dir, int criterio) {
         k++;
     }
 
-    // se sobrou algum livro na esquerda ou na direita, só joga o resto no final
+    // Se sobrou algum livro em uma das metades, copia o restante pro final
     while (i < n1) {
         arr[k] = E[i];
         i++;
@@ -230,80 +132,26 @@ static void merge(livro *arr, int esq, int meio, int dir, int criterio) {
         k++;
     }
 
-    // libera os vetores temporários pra não vazar memória
+    // Libera os vetores temporários pra não vazar memória
     free(E);
     free(D);
 }
 
-// Esqueleto recursivo que fica quebrando o vetor no meio até sobrar 1 elemento
-static void merge_sort_rec(livro *arr, int esq, int dir, int criterio) {
+// Função recursiva que divide o vetor ao meio até sobrar 1 elemento (etapa de divisão)
+static void merge_sort_rec(Livro *arr, int esq, int dir, int criterio) {
     if (esq < dir) {
-        int meio = esq + (dir - esq) / 2; // acha o meio sem risco de estourar o int
+        int meio = esq + (dir - esq) / 2; // calcula o meio evitando overflow de int
 
-        merge_sort_rec(arr, esq, meio, criterio);     // quebra a metade esquerda
-        merge_sort_rec(arr, meio + 1, dir, criterio); // quebra a metade direita
+        merge_sort_rec(arr, esq, meio, criterio);     // ordena metade esquerda
+        merge_sort_rec(arr, meio + 1, dir, criterio); // ordena metade direita
 
-        merge(arr, esq, meio, dir, criterio);         // junta tudo ordenado
+        merge(arr, esq, meio, dir, criterio);         // mescla as duas metades ordenadas
     }
 }
 
-// Função pública que o main.c vai chamar pra ordenar
+// Função pública chamada pelo main.c pra disparar o Merge Sort
 void ordenar_livros(VetorLivros *v, int criterio) {
     if (v->tamanho > 1) {
         merge_sort_rec(v->livros, 0, v->tamanho - 1, criterio);
     }
-}
-
-// RELATÓRIOS 
-void gerar_relatorios(VetorLivros *v) {
-    printf("\n========== RELATÓRIO DO ACERVO ==========\n");
-
-    if (v->tamanho == 0) {
-        printf("Nenhum livro cadastrado para gerar relatório.\n");
-        printf("=========================================\n");
-        return;
-    }
-
-    // 1. Quantidade total de livros
-    printf("Total de livros cadastrados: %d\n", v->tamanho);
-
-    // 2. Livro mais antigo e mais recente 
-    int idx_antigo = 0;
-    int idx_recente = 0;
-
-    for (int i = 1; i < v->tamanho; i++) {
-        if (v->livros[i].ano < v->livros[idx_antigo].ano) {
-            idx_antigo = i;
-        }
-        if (v->livros[i].ano > v->livros[idx_recente].ano) {
-            idx_recente = i;
-        }
-    }
-
-    printf("Livro mais antigo: \"%s\" (%d)\n", v->livros[idx_antigo].titulo, v->livros[idx_antigo].ano);
-    printf("Livro mais recente: \"%s\" (%d)\n", v->livros[idx_recente].titulo, v->livros[idx_recente].ano);
-
-    // 3. Quantidade por categoria 
-    printf("\nQuantidade por categoria:\n");
-    int *contado = (int *)calloc(v->tamanho, sizeof(int)); // marca quais posições já foram contadas
-    if (contado == NULL) {
-        perror("Erro de memória no relatório");
-        return;
-    }
-
-    for (int i = 0; i < v->tamanho; i++) {
-        if (contado[i] == 1) continue; // já contamos essa categoria antes
-
-        int qtd = 1;
-        for (int j = i + 1; j < v->tamanho; j++) {
-            if (strcmp(v->livros[i].categoria, v->livros[j].categoria) == 0) {
-                qtd++;
-                contado[j] = 1; // marca como já contado pra não duplicar no print
-            }
-        }
-        printf("  - %s: %d livro(s)\n", v->livros[i].categoria, qtd);
-    }
-
-    free(contado); // libera o vetor auxiliar pra não vazar memória
-    printf("=========================================\n");
 }
