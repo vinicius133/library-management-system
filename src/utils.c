@@ -37,19 +37,19 @@ void limpar_espacos(char *str){
 
 
 void ler_string(char *destino, int tamanho) {
-    while (1) {
-        if (fgets(destino, tamanho, stdin) != NULL) {
-            if (strchr(destino, '\n') == NULL) {
-                limpar_buffer();
-            } else {
-                destino[strcspn(destino, "\n")] = '\0';
+    while (1) {     //loop só sai pelo return da função
+        if (fgets(destino, tamanho, stdin) != NULL) {       
+            if (strchr(destino, '\n') == NULL) {        //checa se tem enter na string
+                limpar_buffer();        //se não tiver o usuario extrapolou o tamanho da string por isso limpa o buffer
+            } else {        //se tiver enter então o texto está inteiro na string
+                destino[strcspn(destino, "\n")] = '\0';     //acha a pos do \n e troca por \0 pra fechar a string
             }
 
-            limpar_espacos(destino); // já limpa os espaços automaticamente
+            limpar_espacos(destino);        //limpa espaço e tabs no início ou no fim e espaços duplos.
 
-            if (destino[0] == '\0') {
+            if (destino[0] == '\0') {           //bloqueia entrada vazia
                 printf("Entrada vazia não permitida! Digite novamente: ");
-                continue;
+                continue;       //volta pro inicio do while
             }
 
             if (strchr(destino, ';') != NULL) {
