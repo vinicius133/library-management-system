@@ -1,11 +1,14 @@
+// includes de sistema
 #include <stdio.h>
 #include <string.h>
-#include <errno.h>
+#include <errno.h>      //sendo usado para especificação de erro na abertura do arquivo de título
 #ifdef _WIN32
     #define WIN32_LEAN_AND_MEAN // evita headers pesados e conflitos de macros
-    #include <windows.h>
+    #include <windows.h>        //sendo usado para setar utf8 no terminal windows
 #endif
-#include <locale.h>
+#include <locale.h>             //sendo usado para setar utf8
+
+//includes locais
 #include "util.h"
 #include "vetor.h"
 #include "livro.h"
@@ -24,41 +27,65 @@ int main(){
             printf("Erro ao configurar UTF-8.\n");
         }
     #endif      //tentativa de aplicação de UTF-8 para windows e linux
-
-    FILE *title;
-    int escolha;
-    int ch, executando = 1;
-
-    VetorLivros biblioteca;
-    inicializar(&biblioteca, 10);       //inicialização do vetor de livros
-
     
-    // 1. Login
-    // 2. Inicialização do vetor (malloc)
-    // 3. Carregamento automático do arquivo inicial
+
+
+
+
+    // 1. Login    /////////////////////////////////////////////////////////////////////////////////////////////
     
-    do{
+
+
+
+
+    VetorLivros biblioteca;             //reservando a biblioteca na memória
+    inicializar(&biblioteca, 10);       //aloca o espaço inicial da biblioteca para 10 livros
+
+
+    int origem_dados = 0; // 0 = vazio, 1 = .dat, 2 = .txt
+
+    if (carregar_binario(&biblioteca) == 1) {
+        origem_dados = 1;
+    } else if (carregar_texto(&biblioteca) == 1) {          //feito assim para que o aviso apareça uma vez apenas e dentro do loop para não ser limpo antes
+        origem_dados = 2;
+    } else{
+        origem_dados = 3;
+    }
+
+
+    int escolha, ch, executando = 1;
+    do {
         limpar_tela();
-        title = fopen("data/title.txt", "r");
-        if (title == NULL){
-            printf("Aviso: Não foi possível carregar title.txt (%s)\n", strerror(errno));
-        } else{                             //abertura e checagem do arquivo de título
-            while ((ch = fgetc(title)) != EOF ){
+
+        if (origem_dados == 1) {
+            printf("[Info] Dados carregados automaticamente de livros.dat\n");
+            origem_dados = 0; //zera pra não aparecer toda hora
+        } else if (origem_dados == 2) {
+            printf("[Info] Dados carregados automaticamente de livros.txt\n");
+            origem_dados = 0;
+        } else if (origem_dados == 3) {
+            printf("[Info] Não foi possível carregar os dados dos arquivos\n");
+            origem_dados = 0;
+        }
+
+        FILE *title = fopen("data/title.txt", "r");             //tenta abrir o arquivo de título no modo leitura
+        if (title == NULL){ 
+            printf("Aviso: Não foi possível carregar title.txt (%s)\n", strerror(errno));           //se não conseguir abrir dá esse aviso e detalha o erro com strerror
+        } else{
+            while ((ch = fgetc(title)) != EOF ){            //printa o título do programa presente no title.txt um caractere por vez até chegar no EOF
                     printf("%c", ch);
-                }                           //printa o título do programa presente no title.txt
+                }
             fclose(title);
         }
 
-        printf("\n╔══════════════════════════════════════════════════════════════════════╗\n");
-        printf("║                       SISTEMA DE BIBLIOTECA (LMS)                    ║\n");
-        printf("╠══════════════════════════════════════════════════════════════════════╣\n");
-        printf("║  [1] Cadastrar livro              ║  [2] Listar todos os livros      ║\n");
-        printf("║  [3] Buscar livros                ║  [4] Remover livro por ID        ║\n");
-        printf("║  [5] Salvar em arquivo texto      ║  [6] Salvar em arquivo binário   ║\n");
-        printf("║  [7] Carregar dados ao iniciar    ║  [8] Gerar relatórios            ║\n");
-        printf("║  [9] Sair                         ║                                  ║\n");
-        printf("╚══════════════════════════════════════════════════════════════════════╝\n");
-        printf("\nEscolha uma opção: \n");
+        printf("\n╔═════                                                          ═════╗\n");
+        printf("║                        SISTEMA DE BIBLIOTECA                       ║\n");
+        printf("╠════════════════════════════════════════════════════════════════════╣\n");
+        printf("║ [1] Cadastrar livro [4] Remover livro por ID [7] Carregar de texto ║\n");
+        printf("║ [2] Listar livros   [5] Salvar em texto      [8] Carregar binário  ║\n");
+        printf("║ [3] Buscar livros   [6] Salvar em binário    [9] Gerar relatório   ║\n");
+        printf("╚════════════════════════════╡ [0] Sair ╞════════════════════════════╝\n");
+        printf("\nEscolha uma opção: ");
 
         escolha = ler_inteiro();
 
@@ -72,6 +99,10 @@ int main(){
                 printf("\n--- Cadastrar Livro ---\n");
                 printf("ID: ");
                 id_cadastro = ler_inteiro();
+                while (id_cadastro <= 0) {
+                    printf("ID inválido! Digite um número maior que zero: ");
+                    id_cadastro = ler_inteiro();
+                }
 
                 printf("Título: ");
                 ler_string(titulo, 100);
@@ -81,6 +112,10 @@ int main(){
 
                 printf("Ano: ");
                 ano = ler_inteiro();
+                while (ano <= 0 || ano > 2026) {
+                    printf("Ano inválido! Digite um ano entre 1 e 2026: ");
+                    ano = ler_inteiro();
+                }
 
                 printf("Categoria: ");
                 ler_string(categoria, 50);
@@ -97,25 +132,19 @@ int main(){
             case 2:
                 // Listar livros
                 limpar_tela();
-                int escolha_ordenar = 0;
                 printf("1) Ordenar por título\n2) Ordenar por ano\n");
-                escolha_ordenar = ler_inteiro();
+                int escolha_ordenar = ler_inteiro();
 
                 if (escolha_ordenar != 1 && escolha_ordenar != 2) {
                     printf("Opção inválida! Retornando ao menu.\n");
-                    limpar_tela();
+                    pausar_tela();
                     break;
                 }
 
-                if (biblioteca.tamanho == 0){
-                    printf("Nenhum livro cadastrado.\n");       //checagem de biblioteca vazia
-                } else{
-                    ordenar_livros(&biblioteca, escolha_ordenar);       //ordenação usando a função e o tipo de ordenação escolhido
-                    for (int i = 0; i < biblioteca.tamanho; i++){
-                        imprimir_livro(biblioteca.livros[i]);           //impressão dos livros já ordenados
-                        printf("\n------------------------\n");
-                    }
+                if (biblioteca.tamanho > 0){
+                    ordenar_livros(&biblioteca, escolha_ordenar);
                 }
+                listar_livros(&biblioteca);
 
                 pausar_tela();
                 break;
@@ -161,6 +190,8 @@ int main(){
 
                 if(remover_livro(&biblioteca, id_remover) == 1){
                     printf("\nLivro removido com sucesso!\n");
+                } else{ 
+                    printf("\nErro: Livro com ID %d não encontrado.\n", id_remover); 
                 }
 
                 pausar_tela();
@@ -183,42 +214,128 @@ int main(){
                 // Salvar em binario
                 limpar_tela();
 
+                if(salvar_binario(&biblioteca) == 1){
+                    printf("Arquivo binário salvo com sucesso!\n");
+                } else{
+                    printf("Não foi possível salvar no arquivo.\n");
+                };
+
                 pausar_tela();
                 break;
 
-            case 7:
-                // Carregar dados
+            case 7: {
+                // Carregar de texto
                 limpar_tela();
 
+                if (biblioteca.tamanho > 0) {
+                    printf("Aviso: Os %d livros atuais em memória serão substituídos.\n", biblioteca.tamanho);
+                    printf("Deseja continuar?\n1 - Sim\n2 - Não\n");
+                    if (ler_inteiro() != 1) {
+                        printf("Operação cancelada.\n");
+                        pausar_tela();
+                        break;
+                    }
+                }
+
+                VetorLivros temp;
+                inicializar(&temp, 10);
+
+                if (carregar_texto(&temp) == 1) {
+                    liberar(&biblioteca);
+                    biblioteca = temp; // Transfere o array dinâmico, tamanho e capacidade já carregados
+                    printf("Dados carregados com sucesso! (total: %d livros)\n", biblioteca.tamanho);
+                } else {
+                    liberar(&temp);
+                    printf("Falha ao abrir o arquivo de texto. Os dados atuais foram mantidos.\n");
+                }
+
                 pausar_tela();
                 break;
+            }
 
-            case 8:
+            case 8: {
+                // carregar de binário
+                limpar_tela();
+
+                if (biblioteca.tamanho > 0) {
+                    printf("Aviso: Os %d livros atuais em memória serão substituídos.\n", biblioteca.tamanho);
+                    printf("Deseja continuar?\n1 - Sim\n2 - Não\n");
+                    if (ler_inteiro() != 1) {
+                        printf("Operação cancelada.\n");
+                        pausar_tela();
+                        break;
+                    }
+                }
+
+                VetorLivros temp;
+                inicializar(&temp, 10);
+
+                if (carregar_binario(&temp) == 1) {
+                    liberar(&biblioteca);
+                    biblioteca = temp;
+                    printf("Dados carregados com sucesso! (total: %d livros)\n", biblioteca.tamanho);
+                } else {
+                    liberar(&temp);
+                    printf("Falha ao abrir o arquivo binário. Os dados atuais foram mantidos.\n");
+                }
+
+                pausar_tela();
+                break;
+            }
+            
+            case 9:
                 // Relatorios
                 limpar_tela();
+
                 gerar_relatorios(&biblioteca);
+
+                printf("\nDeseja exportar esse relatório para CSV?\n1 - Sim\n2 - Não\n");
+                escolha = ler_inteiro();
+
+                if (escolha == 1) {
+                        if (relatorio_csv(&biblioteca) == 1) {
+                            printf("\nRelatório exportado com sucesso para data/relatorio.csv!\n");
+                        } else {
+                            printf("\nNão foi possível exportar o relatório (acervo vazio ou erro no arquivo).\n");
+                        }
+                    } else if (escolha == 2) {
+                        break;
+                    } else {
+                        printf("Opção inválida! Retornando ao menu.\n");
+                    }
 
                 pausar_tela();
                 break;
 
-            case 9:
+            case 0:
                 limpar_tela();  
                 printf("\nDeseja salvar antes de encerrar?\n1 - Sim\n2 - Não\n");
                 escolha = ler_inteiro();
 
                 if (escolha == 1){
-                    printf("\n1 - Salvar dados em arquivo texto\n2 - Salvar dados em arquivo binário\n");
+                    printf("\n1 - Salvar dados em arquivo de texto\n2 - Salvar dados em arquivo binário\n");
                     escolha = ler_inteiro();
 
                     if (escolha == 1) {
-                        //função
-                        printf("Salvando em arquivo de texto\n");
+                        if(salvar_texto(&biblioteca) == 1){
+                            printf("Arquivo de texto salvo com sucesso!\n");
+                            executando = 0;
+                        } else{
+                            printf("Não foi possível salvar no arquivo. Retornando ao menu.\n");
+                            pausar_tela();
+                        }
+                        
                         executando = 0;
-
                     } else if (escolha == 2) {
-                        //função
-                        printf("Salvando em arquivo binário\n");
-                        executando = 0;
+                        
+                        if(salvar_binario(&biblioteca) == 1){
+                            printf("Arquivo binário salvo com sucesso!\n");
+                            executando = 0;
+                        } else{
+                            printf("Não foi possível salvar no arquivo. Retornando ao menu.\n");
+                            pausar_tela();
+                        }
+
                     } else {
                         printf("Opção inválida! Retornando ao menu.\n");
                         pausar_tela();
