@@ -25,6 +25,6 @@ typedef struct {
     char senha[50];
 } Usuario;      //cria uma struct para o usuario contendo o login e a senha
 
-int autenticar_usuario(void);
+int autenticar_usuario(void);       //libera o programa apenas se o usuario for autenticado
 
 #endif

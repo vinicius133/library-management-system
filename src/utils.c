@@ -20,15 +20,15 @@ void limpar_espacos(char *str){
 
     while (str[i] != '\0') {           //percorre toda a string
         if (str[i] == ' ' || str[i] == '\t') {          //checa se a letra é um espaço ou um tab
-            if (espaco_anterior == 0) {     //se o caracter passado for um espaço 
-                str[j++] = ' ';       
-                espaco_anterior = 1;
+            if (espaco_anterior == 0) {     //se o caracter passado não for um espaço 
+                str[j++] = ' ';         //grava um espaço na letra q estamos pra padronizar se for um tab
+                espaco_anterior = 1;    // marca q já foi um espaço pra dps evitar ir dois
             }
-        } else {
-            str[j++] = str[i];
-            espaco_anterior = 0;
+        } else {        //se for uma letra normal:
+            str[j++] = str[i];      //copia essa letra pra j e incrementa ele  
+            espaco_anterior = 0;    //marca 0 liberando que apareça um espaço
         }
-        i++;
+        i++;    //avança o leitor
     }
 
     if (j > 0 && str[j - 1] == ' ') {
