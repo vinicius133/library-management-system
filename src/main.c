@@ -109,7 +109,7 @@ int main(){
                 printf(" ▸ Categoria: ");
                 ler_string(categoria, 50);
 
-                livro novo = criar_livros(id_cadastro, titulo, autor, ano, categoria);       //montagem do struct do livro com as info adquiridas
+                Livro novo = criar_livros(id_cadastro, titulo, autor, ano, categoria);       //montagem do struct do livro com as info adquiridas
 
                 if (cadastrar_livro(&biblioteca, novo) == 1){           //criação do livro usando o livro 'novo' criado com as info adquiridas
                     printf("\nLivro cadastrado com sucesso!\n");

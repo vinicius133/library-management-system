@@ -67,7 +67,7 @@ int carregar_texto(VetorLivros *v){
                 id > 0 && ano > 0 &&
                 token_titulo[0] != '\0' && token_autor[0] != '\0' && token_categoria[0] != '\0') {
 
-                livro novo = criar_livros((int)id, token_titulo, token_autor, (int)ano, token_categoria);
+                Livro novo = criar_livros((int)id, token_titulo, token_autor, (int)ano, token_categoria);
                 cadastrar_livro(v, novo);
             }
         }
@@ -90,7 +90,7 @@ int salvar_binario(const VetorLivros *v){
         return 0;           //retorna 0 se não conseguir abrir o arquivo para escrever
     }
 
-    fwrite(v->livros, sizeof(livro), v->tamanho, fp);
+    fwrite(v->livros, sizeof(Livro), v->tamanho, fp);
 
     fclose(fp);
     return 1;
@@ -103,8 +103,8 @@ int carregar_binario(VetorLivros *v){
         return 0;           //retorna 0 se não conseguir abrir o arquivo para ler
     }
 
-    livro livro_temp;           //cria um struct de livro temporário
-    while(fread(&livro_temp, sizeof(livro), 1, fp) == 1){        //enquanto consegue ler 1 livro do arquivo e salvar no livro_temp
+    Livro livro_temp;           //cria um struct de livro temporário
+    while(fread(&livro_temp, sizeof(Livro), 1, fp) == 1){        //enquanto consegue ler 1 livro do arquivo e salvar no livro_temp
         cadastrar_livro(v, livro_temp);         //grava na biblioteca o livro
     }       //isso roda até o final do arquivo lendo todos os livros
 
@@ -150,7 +150,7 @@ int relatorio_csv(const VetorLivros *v){
             if (contado[i] == 1) continue;
             int qtd = 1;
             for (int j = i + 1; j < v->tamanho; j++) {
-                if (strcmp(v->livros[i].categoria, v->livros[j].categoria) == 0) {           //(comparar_texto_ci(v->livros[i].categoria, v->livros[j].categoria) == 0)
+                if (comparar_texto_ci(v->livros[i].categoria, v->livros[j].categoria) == 0) {           //(comparar_texto_ci(v->livros[i].categoria, v->livros[j].categoria) == 0)
                     qtd++;
                     contado[j] = 1;
                 }

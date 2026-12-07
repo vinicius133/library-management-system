@@ -44,8 +44,4 @@ src/arquivo.o: src/arquivo.c include/arquivo.h include/vetor.h include/livro.h
 
 #  limpa os arquivos objeto temporários e o executável. o hífen evita que dê erro caso a pasta esteja limpa
 clean:
-<<<<<<< HEAD
-	rm -f src/*.o
-=======
 	@$(CLEAN)
->>>>>>> origin/main

@@ -68,12 +68,12 @@ void ler_string(char *destino, int tamanho) {
 
 int ler_inteiro(void) {
     int valor;
-    while (1) {
-        if (scanf("%d", &valor) == 1) {
-            limpar_buffer();
-            return valor;
+    while (1) {     //abre um loop sempre verdadeiro que sai só quando chega no return
+        if (scanf("%d", &valor) == 1) {     //lê um inteiro e quarda em valor, a função da 1 se ela conseguir ler esse inteiro
+            limpar_buffer();        //dps de ler já limpa o buffer
+            return valor;       //sai da função e retorna o valor lido
         }
-        limpar_buffer();
+        limpar_buffer();        // se nao conseguiu ler o inteiro ele limpa o buffer e avisa
         printf("Entrada inválida! Digite apenas números inteiros: ");
     }
 }
