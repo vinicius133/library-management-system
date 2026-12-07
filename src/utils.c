@@ -10,16 +10,18 @@ void limpar_buffer(void){
 }                                                       //so do getchar ler os caracteres já limpa eles do buffer
 
 void limpar_espacos(char *str){
-    if (str == 0) return; // proteção contra ponteiro null
+    if (str == 0){
+        return;
+    } // se a string for vazia ele sai da função pra não mexer em locais perigosos de memória
 
-    int i = 0; // índice de leitura
-    int j = 0; // índice de escrita
-    int espaco_anterior = 1;
+    int i = 0;      // índice de leitura
+    int j = 0;      // índice de escrita
+    int espaco_anterior = 1;    //aponta se um espaço ja foi escrito começa em 1 pra já eliminar qualquer espaço no início
 
-    while (str[i] != '\0') {            //percorre toda a string
-        if (str[i] == ' ' || str[i] == '\t') {          //checa se a letra é um espaço ou uma tabulação
-            if (!espaco_anterior) { 
-                str[j++] = ' ';         //se o caracter passado não for um espaço 
+    while (str[i] != '\0') {           //percorre toda a string
+        if (str[i] == ' ' || str[i] == '\t') {          //checa se a letra é um espaço ou um tab
+            if (espaco_anterior == 0) {     //se o caracter passado for um espaço 
+                str[j++] = ' ';       
                 espaco_anterior = 1;
             }
         } else {
@@ -77,14 +79,14 @@ int ler_inteiro(void) {
 }
 
 void pausar_tela(void) {
-    printf("\nPressione Enter para continuar...");
-    limpar_buffer(); // Reaproveita sua função que já espera até ler um '\n'!
+    printf("\n ▸ Pressione Enter para continuar...");
+    limpar_buffer();    // aproveita a função, como ao chegar aqui o buffer já tá limpo sempre o getchar fica esperando algo ser digitado
 }
 
 void limpar_tela(void) {
-    #ifdef _WIN32
-        system("cls");
+    #ifdef _WIN32       //se o sistema for um windows
+        system("cls");      //usa o cls já que clear nao pega no windows
     #else
-        system("clear");
+        system("clear");        //se não for windows usa clear
     #endif
 }
