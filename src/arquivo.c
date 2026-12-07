@@ -6,7 +6,8 @@
 #include "livro.h"
 #include "vetor.h"
 
-// Salvar e carregar de arquivo de texto /////////////////////////////////////////////////////
+// Salvar e carregar de arquivo de texto 
+
 int salvar_texto(const VetorLivros *v){         //usa const 
     if (v == NULL || v->tamanho == 0) {
         printf("Erro! Nenhum livro para salvar.\n");            //para evitar com que o arquivo seja zerado
@@ -78,7 +79,10 @@ int carregar_texto(VetorLivros *v){
 }
 
 
-// Salvar e carregar de arquivo binário //////////////////////////////////////////////////////
+
+
+// Salvar e carregar de arquivo binário 
+
 int salvar_binario(const VetorLivros *v){
     if (v == NULL || v->tamanho == 0) {
         printf("Erro! Nenhum livro para salvar.\n");
@@ -114,7 +118,10 @@ int carregar_binario(VetorLivros *v){
 
 
 
-// relatório em CSV /////////////////////////////////////////////////
+
+
+// relatório em CSV
+
 int relatorio_csv(const VetorLivros *v){
     if (v == NULL || v->tamanho == 0) {
         return 0; // para não gerar relatório vazio
@@ -150,7 +157,7 @@ int relatorio_csv(const VetorLivros *v){
             if (contado[i] == 1) continue;
             int qtd = 1;
             for (int j = i + 1; j < v->tamanho; j++) {
-                if (comparar_texto_ci(v->livros[i].categoria, v->livros[j].categoria) == 0) {           //(comparar_texto_ci(v->livros[i].categoria, v->livros[j].categoria) == 0)
+                if (comparar_texto_ci(v->livros[i].categoria, v->livros[j].categoria) == 0) {
                     qtd++;
                     contado[j] = 1;
                 }
@@ -177,7 +184,9 @@ int relatorio_csv(const VetorLivros *v){
 
 
 
-//autenticação de usuarios ///////////////////////////////////////////////
+
+//autenticação de usuarios 
+
 int autenticar_usuario(void) {
     FILE *fp = fopen(USERS, "rb");
     if (fp == NULL) {                  

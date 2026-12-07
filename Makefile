@@ -2,16 +2,19 @@
 ifeq ($(OS),Windows_NT)
 	EXEC = bibliotecalms.exe
 # função de apagar utilizando powershell para maior versatilidade
+#noprofile faz o powershell abrir sem carregar as configs do usuario, remove-item remove arquivos, -force força a deleção
+# erroraction silentlycontinue ignora erro por exemplo quando os .o nao existem, write-host imprime a msg
 	CLEAN = powershell -NoProfile -Command 'Remove-Item -Force -ErrorAction SilentlyContinue src/main.o, src/utils.o, src/vetor.o, src/livro.o, src/arquivo.o, bibliotecalms.exe; Write-Host "Limpeza concluida."'
 # em caso de linux, macOS, etc
 else
 	EXEC = bibliotecalms
+#rm pra removevr, -f pra forçar, echo pra printar a msg
 	CLEAN = rm -f $(OBJS) $(EXEC) && echo "Arquivos temporarios removidos."
 endif
 
 # define o compilador gcc
 CC = gcc
-# ativa avisos rigorosos e aponta a pasta de headers
+# ativa avisos rigorosos e aponta a pasta de .h
 CFLAGS = -Wall -Wextra -Iinclude
 
 # lista dos arquivos objeto
@@ -42,6 +45,7 @@ src/arquivo.o: src/arquivo.c include/arquivo.h include/vetor.h include/livro.h
 # declara all e clean como alvos de ação
 .PHONY: all clean
 
-#  limpa os arquivos objeto temporários e o executável. o hífen evita que dê erro caso a pasta esteja limpa
+#  limpa os arquivos objeto temporários e o executável.
 clean:
 	@$(CLEAN)
+#o @ executa o comando sem aparecer no terminal
