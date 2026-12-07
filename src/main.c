@@ -279,14 +279,14 @@ int main(){
                 }
 
                 VetorLivros temp;       //cria uma biblioteca temporaria na memória
-                inicializar(&temp, 10);
+                inicializar(&temp, 10);     //inicializa ela com 10 espaços pra livro
 
-                if (carregar_binario(&temp) == 1) {
-                    liberar(&biblioteca);
-                    biblioteca = temp;
+                if (carregar_binario(&temp) == 1) {     //carrega e checa na mesma linha, se der certo:
+                    liberar(&biblioteca);       //limpa a biblioteca da memória
+                    biblioteca = temp;          //a biblioteca de memória agora recebe a temporaria que recebeu do arquivo
                     printf("Dados carregados com sucesso! (total: %d livros)\n", biblioteca.tamanho);
-                } else {
-                    liberar(&temp);
+                } else {        //se nao conseguir carregar
+                    liberar(&temp);     //limpa a temporária
                     printf("Falha ao abrir o arquivo binário. Os dados atuais foram mantidos.\n");
                 }
 
@@ -298,20 +298,20 @@ int main(){
                 // Relatorios
                 limpar_tela();
 
-                gerar_relatorios(&biblioteca);
+                gerar_relatorios(&biblioteca);      //chama a função de relatórios
 
                 printf("\nDeseja exportar esse relatório para CSV?\n1 - Sim\n2 - Não\n");
-                escolha = ler_inteiro();
+                int escolha_relatorio = ler_inteiro();      //recebe a opção escolhida com a função segura de ler
 
-                if (escolha == 1) {
-                        if (relatorio_csv(&biblioteca) == 1) {
+                if (escolha_relatorio == 1) {
+                        if (relatorio_csv(&biblioteca) == 1) {      //cria o relatório no arquivo csv e checa se deu tudo certo
                             printf("\nRelatório exportado com sucesso para data/relatorio.csv!\n");
-                        } else {
+                        } else {        // se tiver dado errado
                             printf("\nNão foi possível exportar o relatório (acervo vazio ou erro no arquivo).\n");
                         }
-                    } else if (escolha == 2) {
-                        break;
-                    } else {
+                    } else if (escolha_relatorio == 2) {
+                        break;      //se escolher não ele sai do case
+                    } else {        //se digitar algo além de 1 e 2
                         printf("Opção inválida! Retornando ao menu.\n");
                     }
 
@@ -319,28 +319,33 @@ int main(){
                 break;
 
             case 0:
-                limpar_tela();  
+                //Sair
+                limpar_tela();
+
                 printf("\nDeseja salvar antes de encerrar?\n1 - Sim\n2 - Não\n");
-                escolha = ler_inteiro();
+                int escolha_sairsalvar = ler_inteiro();     //le a escolha usando a função segura pros inteiros e nomes claros das variáveis
 
-                if (escolha == 1){
+                if (escolha_sairsalvar == 1){       //se quiser salvar antes de sair
                     printf("\n1 - Salvar dados em arquivo de texto\n2 - Salvar dados em arquivo binário\n");
-                    escolha = ler_inteiro();
+                    int escolha_tiposalvar = ler_inteiro();     //le a escolha igual fiz com a anterior
 
-                    if (escolha == 1) {
-                        if(salvar_texto(&biblioteca) == 1){
+                    if (escolha_tiposalvar == 1) {      //se escolher em texto
+                        if(salvar_texto(&biblioteca) == 1){     //chama a função pra isso e testa se retornou 1 ou seja se foi sucesso
                             printf("Arquivo de texto salvo com sucesso!\n");
+                            //usado para evitar uso de return 0 dentro do case já q isso faria a função encerrar direto e não passaria pelo liberar(&biblioteca) causando um vazamento
+                            //com o executando ele só sinaliza que tem q parar e faz todo o processo saindo pelo break e passando pelo liberar
+                            //tbm só sai quando os salvamentos são um sucesso, evitando que saisse com erro na hora de salvar
                             executando = 0;
                         } else{
-                            printf("Não foi possível salvar no arquivo. Retornando ao menu.\n");
+                            printf("Não foi possível salvar no arquivo. Retornando ao menu.\n");        //como nao conseguir salvar ele nao roda executando = 0 aqui
                             pausar_tela();
                         }
                         
-                    } else if (escolha == 2) {
+                    } else if (escolha_tiposalvar == 2) {       //se escolher em bin
                         
-                        if(salvar_binario(&biblioteca) == 1){
+                        if(salvar_binario(&biblioteca) == 1){       //chama a função pra isso e testa se foi sucesso
                             printf("Arquivo binário salvo com sucesso!\n");
-                            executando = 0;
+                            executando = 0;     //marca pra sair de forma segura igual foi feito encima
                         } else{
                             printf("Não foi possível salvar no arquivo. Retornando ao menu.\n");
                             pausar_tela();
@@ -351,23 +356,23 @@ int main(){
                         pausar_tela();
                     }
 
-                } else if(escolha == 2){
-                    executando = 0;
+                } else if(escolha_sairsalvar == 2){     //se quiser sair sem salvar
+                    executando = 0;     //marca pra sair
                 } else {
                     printf("Opção inválida! Retornando ao menu.\n");
                     pausar_tela();
                 }
                 break;
 
-            default:
+            default:        //checagem do escolha do menu principal
                 printf("Opção inválida! Tente novamente.\n");
                 pausar_tela();
                 break;
         }
-    } while (executando != 0);
+    } while (executando != 0);      //esquanto executando continuar 1 ainda continua no do while, quando vira 0 sai e passa pras linhas debaixo
 
-    liberar(&biblioteca);
+    liberar(&biblioteca);       //free na biblioteca, limpa o endereço dela, zera o tamanho e o limite
     printf("\nSistema encerrado.\n");
     
-    return 0;
+    return 0;       //encerra o programa
 }
