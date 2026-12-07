@@ -1,0 +1,92 @@
+//includes necessarios pras funções funcionarem
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include "utils.h"
+
+void limpar_buffer(void){
+    int c;      //usa int pra conseguir ver o EOF tambem
+    while ((c = getchar()) != '\n' && c != EOF);        // descarta caracter por caracteres do buffer até encontrar um enter ou o fim
+}                                                       //so do getchar ler os caracteres já limpa eles do buffer
+
+void limpar_espacos(char *str){
+    if (str == 0){
+        return;
+    } // se a string for vazia ele sai da função pra não mexer em locais perigosos de memória
+
+    int i = 0;      // índice de leitura
+    int j = 0;      // índice de escrita
+    int espaco_anterior = 1;    //aponta se um espaço ja foi escrito começa em 1 pra já eliminar qualquer espaço no início
+
+    while (str[i] != '\0') {           //percorre toda a string
+        if (str[i] == ' ' || str[i] == '\t') {          //checa se a letra é um espaço ou um tab
+            if (espaco_anterior == 0) {     //se o caracter passado for um espaço 
+                str[j++] = ' ';       
+                espaco_anterior = 1;
+            }
+        } else {
+            str[j++] = str[i];
+            espaco_anterior = 0;
+        }
+        i++;
+    }
+
+    if (j > 0 && str[j - 1] == ' ') {
+        j--;
+    }
+
+    str[j] = '\0';
+}
+
+
+void ler_string(char *destino, int tamanho) {
+    while (1) {     //loop só sai pelo return da função
+        if (fgets(destino, tamanho, stdin) != NULL) {       
+            if (strchr(destino, '\n') == NULL) {        //checa se tem enter na string
+                limpar_buffer();        //se não tiver o usuario extrapolou o tamanho da string por isso limpa o buffer
+            } else {        //se tiver enter então o texto está inteiro na string
+                destino[strcspn(destino, "\n")] = '\0';     //acha a pos do \n e troca por \0 pra fechar a string
+            }
+
+            limpar_espacos(destino);        //limpa espaço e tabs no início ou no fim e espaços duplos.
+
+            if (destino[0] == '\0') {           //bloqueia entrada vazia
+                printf("Entrada vazia não permitida! Digite novamente: ");
+                continue;       //volta pro inicio do while
+            }
+
+            if (strchr(destino, ';') != NULL) {
+                printf("Caractere ';' não é permitido! Digite novamente: ");
+                continue;
+            }
+
+            return; // sai do loop só se não tiver vazio e não tiver ';'
+        }
+    }
+}
+
+
+int ler_inteiro(void) {
+    int valor;
+    while (1) {
+        if (scanf("%d", &valor) == 1) {
+            limpar_buffer();
+            return valor;
+        }
+        limpar_buffer();
+        printf("Entrada inválida! Digite apenas números inteiros: ");
+    }
+}
+
+void pausar_tela(void) {
+    printf("\n ▸ Pressione Enter para continuar...");
+    limpar_buffer();    // aproveita a função, como ao chegar aqui o buffer já tá limpo sempre o getchar fica esperando algo ser digitado
+}
+
+void limpar_tela(void) {
+    #ifdef _WIN32       //se o sistema for um windows
+        system("cls");      //usa o cls já que clear nao pega no windows
+    #else
+        system("clear");        //se não for windows usa clear
+    #endif
+}

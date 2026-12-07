@@ -20,6 +20,11 @@ int relatorio_csv(const VetorLivros *v);
 
 
 // Autentificação de usuário //////////////////////////////////////////////////////
+typedef struct {
+    char login[50];
+    char senha[50];
+} Usuario;
 
+int autenticar_usuario(void);
 
 #endif
