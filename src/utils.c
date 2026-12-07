@@ -1,12 +1,13 @@
+//includes necessarios pras funções funcionarem
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include "utils.h"
 
 void limpar_buffer(void){
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);        // descarta os caracteres restantes do buffer até encontrar uma quebra de linha ou o fim da entrada.
-}
+    int c;      //usa int pra conseguir ver o EOF tambem
+    while ((c = getchar()) != '\n' && c != EOF);        // descarta caracter por caracteres do buffer até encontrar um enter ou o fim
+}                                                       //so do getchar ler os caracteres já limpa eles do buffer
 
 void limpar_espacos(char *str){
     if (str == 0) return; // proteção contra ponteiro null

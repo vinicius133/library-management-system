@@ -1,7 +1,5 @@
 // includes de sistema
 #include <stdio.h>
-#include <string.h>
-#include <errno.h>      //sendo usado para especificação de erro na abertura do arquivo de título
 #ifdef _WIN32
     #define WIN32_LEAN_AND_MEAN // evita headers pesados e conflitos de macros
     #include <windows.h>        //sendo usado para setar utf8 no terminal windows
@@ -58,14 +56,12 @@ int main(){
             origem_dados = 0;
         }
 
-        FILE *title = fopen("data/title.txt", "r");             //tenta abrir o arquivo de título no modo leitura
-        if (title == NULL){ 
-            printf("\nAviso: Não foi possível carregar title.txt (%s)\n", strerror(errno));           //se não conseguir abrir avisa e detalha o erro com strerror
-        } else{
+        FILE *title = fopen("data/title.txt", "r");             //abre o arquivo de título no modo leitura
+        if (title != NULL){
             while ((ch = fgetc(title)) != EOF ){            //printa o título do programa presente no title.txt um caractere por vez até chegar no EOF
                     printf("%c", ch);
                 }
-            fclose(title);
+            fclose(title);      //fecha o arquivo pra evitar vazamento de memória
         }
 
         printf("\n╭────────────────────────────────────────────╮\n");
