@@ -29,7 +29,9 @@ int salvar_texto(const VetorLivros *v){         //usa const
 
 
 int carregar_texto(VetorLivros *v){ 
-    if (v == NULL) return 0;
+    if (v == NULL){
+        return 0;
+    }
 
     FILE *fp = fopen(TXT, "r");             ////abre o arquivo de texto usando o alias setado no .h em modo de leitura
     if (fp == NULL) {

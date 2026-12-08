@@ -6,36 +6,28 @@
 
 void limpar_buffer(void){
     int c;      //usa int pra conseguir ver o EOF tambem
-    while ((c = getchar()) != '\n' && c != EOF);        // descarta caracter por caracteres do buffer até encontrar um enter ou o fim
+    while ((c = getchar()) != '\n' && c != EOF);        //descarta caracter por caracteres do buffer até encontrar um enter ou o fim
 }                                                       //so do getchar ler os caracteres já limpa eles do buffer
 
 void limpar_espacos(char *str){
     if (str == 0){
         return;
-    } // se a string for vazia ele sai da função pra não mexer em locais perigosos de memória
+    }       //se o ponteiro for nulo ele sai da função pra evitar erro de acesso
 
-    int i = 0;      // índice de leitura
-    int j = 0;      // índice de escrita
-    int espaco_anterior = 1;    //aponta se um espaço ja foi escrito começa em 1 pra já eliminar qualquer espaço no início
+    char copia[512];        //buffer temporário para guardar uma cópia da string pq o strtok muda a string original
+    strncpy(copia, str, sizeof(copia) - 1);     //copia o texto da string origial pra copia limitando a 511 caracteres pra nao estourar o copia
+    copia[sizeof(copia) - 1] = '\0';        //coloca o nulo no final pra garantir
 
-    while (str[i] != '\0') {           //percorre toda a string
-        if (str[i] == ' ' || str[i] == '\t') {          //checa se a letra é um espaço ou um tab
-            if (espaco_anterior == 0) {     //se o caracter passado não for um espaço 
-                str[j++] = ' ';         //grava um espaço na letra q estamos pra padronizar se for um tab
-                espaco_anterior = 1;    // marca q já foi um espaço pra dps evitar ir dois
-            }
-        } else {        //se for uma letra normal:
-            str[j++] = str[i];      //copia essa letra pra j e incrementa ele  
-            espaco_anterior = 0;    //marca 0 liberando que apareça um espaço
+    str[0] = '\0';      //zera a string original para reconstruir ela limpa
+
+    char *palavra = strtok(copia, " \t");    //corta a frase ignorando espaço e tab e guarda o endereço da primeira letra em palavra, se tiver só espaço ou tab ou chegar no fim retorna null
+    while (palavra != NULL) {       //equanto ainda tiver palavras pra cortar
+        if (str[0] != '\0') {      //checa se a string não é vazia se for passa direto e pra nao botar espaço no inicio da string, se não for:
+            strcat(str, " ");       // cola um espaço antes da próxima palavra
         }
-        i++;    //avança o leitor
+        strcat(str, palavra);           // cola a palavra limpa na str
+        palavra = strtok(NULL, " \t");      // pega a próxima palavra usando null pra nao começar do zero da string e sim de onde parou, quando pegar todas retorna null e para o while
     }
-
-    if (j > 0 && str[j - 1] == ' ') {
-        j--;
-    }
-
-    str[j] = '\0';
 }
 
 
