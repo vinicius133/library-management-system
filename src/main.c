@@ -13,17 +13,17 @@
 #include "arquivo.h"
 
 int main(){
-    #ifdef _WIN32
-        SetConsoleCP(CP_UTF8);
-        SetConsoleOutputCP(CP_UTF8);
-        if (setlocale(LC_ALL, ".UTF-8") == NULL) {
-            printf("Erro ao configurar UTF-8.\n");
+    #ifdef _WIN32       //checa se tá no windows
+        if (setlocale(LC_ALL, ".UTF-8") == NULL) {      //usa locale.h pra configurar as letras do programa pra utf-8 pra assim aceitar acentos
+            printf("UTF-8 não configurado.\n");      //se nao for possível retorna null e avisa
         }
-    #else
-        if (setlocale(LC_ALL, "") == NULL) {
-            printf("Erro ao configurar UTF-8.\n");
+        SetConsoleCP(CP_UTF8);      //usa windows.h e coloca utf-8 na página de entrada de código pra poder receber acentos
+        SetConsoleOutputCP(CP_UTF8);        //coloca utf-8 na de saída pra poder mostrar os acentos ou ascii derivados
+    #else       //em caso de não ser windows
+        if (setlocale(LC_ALL, "") == NULL && setlocale(LC_ALL, "C.UTF-8") == NULL){     //tenta configurar utf-8 de 2 formas, "" checa a configuração padrao que nos linux atuais é utf8
+            printf("UTF-8 não configurado.\n");                                      //"c.utf-8" se a primeira falhar tenta essa que é o utf-8 presente na maioria dos linux
         }
-    #endif      //tentativa de aplicação de UTF-8 para windows e linux
+    #endif
 
     //autenticação. se voltar 0 é porque não autenticou aí fecha o programa, caso contrário só continua
     if (autenticar_usuario() == 0) {
@@ -109,7 +109,7 @@ int main(){
                 printf(" ▸ Categoria: ");
                 ler_string(categoria, 50);
 
-                livro novo = criar_livros(id_cadastro, titulo, autor, ano, categoria);       //montagem do struct do livro com as info adquiridas
+                Livro novo = criar_livros(id_cadastro, titulo, autor, ano, categoria);       //montagem do struct do livro com as info adquiridas
 
                 if (cadastrar_livro(&biblioteca, novo) == 1){           //criação do livro usando o livro 'novo' criado com as info adquiridas
                     printf("\nLivro cadastrado com sucesso!\n");
@@ -145,7 +145,7 @@ int main(){
 
                 int escolha_buscar = 0;
                 char termo[100];    //string que vai conter o titulo autor ou categoria
-                printf("1) Buscar por título (substring)\n2) Buscar por autor\n3) Buscar por categoria\n");
+                printf("1) Buscar por título\n2) Buscar por autor\n3) Buscar por categoria\n");
                 escolha_buscar = ler_inteiro();
 
                 if(escolha_buscar == 1){        //busca pelo livro usando a função pro tipo de busca

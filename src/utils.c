@@ -6,36 +6,28 @@
 
 void limpar_buffer(void){
     int c;      //usa int pra conseguir ver o EOF tambem
-    while ((c = getchar()) != '\n' && c != EOF);        // descarta caracter por caracteres do buffer até encontrar um enter ou o fim
+    while ((c = getchar()) != '\n' && c != EOF);        //descarta caracter por caracteres do buffer até encontrar um enter ou o fim
 }                                                       //so do getchar ler os caracteres já limpa eles do buffer
 
 void limpar_espacos(char *str){
     if (str == 0){
         return;
-    } // se a string for vazia ele sai da função pra não mexer em locais perigosos de memória
+    }       //se o ponteiro for nulo ele sai da função pra evitar erro de acesso
 
-    int i = 0;      // índice de leitura
-    int j = 0;      // índice de escrita
-    int espaco_anterior = 1;    //aponta se um espaço ja foi escrito começa em 1 pra já eliminar qualquer espaço no início
+    char copia[512];        //buffer temporário para guardar uma cópia da string pq o strtok muda a string original
+    strncpy(copia, str, sizeof(copia) - 1);     //copia o texto da string origial pra copia limitando a 511 caracteres pra nao estourar o copia
+    copia[sizeof(copia) - 1] = '\0';        //coloca o nulo no final pra garantir
 
-    while (str[i] != '\0') {           //percorre toda a string
-        if (str[i] == ' ' || str[i] == '\t') {          //checa se a letra é um espaço ou um tab
-            if (espaco_anterior == 0) {     //se o caracter passado for um espaço 
-                str[j++] = ' ';       
-                espaco_anterior = 1;
-            }
-        } else {
-            str[j++] = str[i];
-            espaco_anterior = 0;
+    str[0] = '\0';      //zera a string original para reconstruir ela limpa
+
+    char *palavra = strtok(copia, " \t");    //corta a frase ignorando espaço e tab e guarda o endereço da primeira letra em palavra, se tiver só espaço ou tab ou chegar no fim retorna null
+    while (palavra != NULL) {       //equanto ainda tiver palavras pra cortar
+        if (str[0] != '\0') {      //checa se a string não é vazia se for passa direto e pra nao botar espaço no inicio da string, se não for:
+            strcat(str, " ");       // cola um espaço antes da próxima palavra
         }
-        i++;
+        strcat(str, palavra);           // cola a palavra limpa na str
+        palavra = strtok(NULL, " \t");      // pega a próxima palavra usando null pra nao começar do zero da string e sim de onde parou, quando pegar todas retorna null e para o while
     }
-
-    if (j > 0 && str[j - 1] == ' ') {
-        j--;
-    }
-
-    str[j] = '\0';
 }
 
 
@@ -68,12 +60,12 @@ void ler_string(char *destino, int tamanho) {
 
 int ler_inteiro(void) {
     int valor;
-    while (1) {
-        if (scanf("%d", &valor) == 1) {
-            limpar_buffer();
-            return valor;
+    while (1) {     //abre um loop sempre verdadeiro que sai só quando chega no return
+        if (scanf("%d", &valor) == 1) {     //lê um inteiro e quarda em valor, a função da 1 se ela conseguir ler esse inteiro
+            limpar_buffer();        //dps de ler já limpa o buffer
+            return valor;       //sai da função e retorna o valor lido
         }
-        limpar_buffer();
+        limpar_buffer();        // se nao conseguiu ler o inteiro ele limpa o buffer e avisa
         printf("Entrada inválida! Digite apenas números inteiros: ");
     }
 }
