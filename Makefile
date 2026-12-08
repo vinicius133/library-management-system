@@ -30,16 +30,16 @@ $(EXEC): $(OBJS)
 src/main.o: src/main.c include/utils.h include/vetor.h include/livro.h include/arquivo.h
 	$(CC) $(CFLAGS) -c src/main.c -o src/main.o
 
-src/util.o: src/utils.c include/utils.h
+src/utils.o: src/utils.c include/utils.h
 	$(CC) $(CFLAGS) -c src/utils.c -o src/utils.o
 
 src/vetor.o: src/vetor.c include/vetor.h include/livro.h
 	$(CC) $(CFLAGS) -c src/vetor.c -o src/vetor.o
 
-src/livro.o: src/livro.c include/livro.h
+src/livro.o: src/livro.c include/livro.h include/vetor.h
 	$(CC) $(CFLAGS) -c src/livro.c -o src/livro.o
 
-src/arquivo.o: src/arquivo.c include/arquivo.h include/vetor.h include/livro.h
+src/arquivo.o: src/arquivo.c include/arquivo.h include/vetor.h include/livro.h include/utils.h
 	$(CC) $(CFLAGS) -c src/arquivo.c -o src/arquivo.o
 
 # declara all e clean como alvos de ação
