@@ -54,7 +54,7 @@ make clean             #remove os arquivos objeto e o executável
 - [x] **Persistência em binário**: Leitura e escrita direta dos livros com `fwrite` e `fread`, carregamento automático na inicialização e opção de salvar antes de encerrar.
 - [x] **Relatórios e exportação CSV**: Total de livros, obra mais antiga e mais recente, agrupamento automático por categoria com `calloc` e exportação para `data/relatorio.csv` com UTF-8.
 - [x] **Interface e UTF-8 multiplataforma**: Configuração de terminal para windows e linux e banner ASCII carregado de `data/title.txt`.
-- [x] **Sistema de login**: Autenticação de usuários na inicialização através do arquivo (`data/usuarios.bin`).
+- [x] **Sistema de login**: Autenticação de usuários na inicialização através do arquivo (`data/usuarios.dat`).
 
 ---
 
