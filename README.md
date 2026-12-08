@@ -3,15 +3,12 @@
 <p align="left">
   <img src="https://img.shields.io/badge/Linguagem-C-00599C?style=for-the-badge&logo=c&logoColor=white" alt="C Badge">
   <img src="https://img.shields.io/badge/Build-Makefile-427819?style=for-the-badge&logo=gnu-make&logoColor=white" alt="Makefile Badge">
-  <img src="https://img.shields.io/badge/Plataforma-Windows%20%7C%20Linux-purple?style=for-the-badge" alt="Platform Badge">
   <img src="https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow?style=for-the-badge" alt="Status Badge">
 </p>
 
 > **Projeto Final de Programação de Computadores I**  
 > **Sistema de Gerenciamento de Biblioteca** modular escrito em C, com alocação dinâmica na heap, merge sort recursivo, limpeza de entradas e persistência em arquivos em texto e em binário em uma interface de linha de comando com suporte a UTF-8.
 ---
-> [!NOTE]
-> **Repositório:** https://github.com/vinicius133/library-management-system
 
 
 ## Compilação e Execução
@@ -23,6 +20,10 @@ make                   # Compila o projeto
 
 make clean             # Remove binários e arquivos objeto
 ```
+---
+
+> [!NOTE]
+> **Repositório:** https://github.com/vinicius133/library-management-system
 ---
 
 ## Funcionalidades
