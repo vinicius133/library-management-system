@@ -7,105 +7,25 @@
   <img src="https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow?style=for-the-badge" alt="Status Badge">
 </p>
 
-> **Projeto Final | Programação de Computadores I**  
-> **Sistema de Gerenciamento de Biblioteca** modular em terminal escrito em C, com alocação dinâmica na heap, Merge Sort recursivo, sanitização de entradas e persistência em arquivos texto e binário em uma CLI multiplataforma com suporte a UTF-8.
-
-<details>
-<summary>🌐 <b>English Version (Click to expand / Clique para expandir)</b></summary>
-
-<br>
-
-> **Final Capstone Project | Computer Programming I**  
-> Modular terminal-based **Library Management System** written in C, featuring dynamic heap allocation, recursive Merge Sort, input sanitization, and text/binary file persistence in a cross-platform UTF-8 CLI.
-
+> **Projeto Final de Programação de Computadores I**  
+> **Sistema de Gerenciamento de Biblioteca** modular escrito em C, com alocação dinâmica na heap, merge sort recursivo, limpeza de entradas e persistência em arquivos em texto e em binário em uma interface de linha de comando com suporte a UTF-8.
 ---
+> [!NOTE]
+> **Repositório:** https://github.com/vinicius133/library-management-system
 
-### ✨ Features
 
-- [x] **Cross-Platform UTF-8**: Console encoding setup for Windows (`SetConsoleCP`) and Linux (`setlocale`).
-- [x] **Dynamic Array (`VetorLivros`)**: Initial capacity of 10 elements (`malloc`), automatic resizing via `realloc`, and safe cleanup (`free`).
-- [x] **Custom CLI Interface**: Unicode box-drawn menu with runtime ASCII splash banner (`data/title.txt`).
-- [x] **Input Sanitization**: Safe readers (`ler_string`, `ler_inteiro`) with buffer/whitespace cleanup (`limpar_buffer`, `limpar_espacos`), semicolon (`;`) blocking, and duplicate ID protection.
-- [x] **Recursive Merge Sort (`O(n log n)`)**: Sorts catalog by **Title** or **Year** using temporary heap buffers.
-- [x] **Case-Insensitive Search**: Partial substring matching (`tolower` + `strstr`) across **Title**, **Author**, and **Category**.
-- [x] **Gap-Free Removal**: Deletes records by ID and shifts remaining elements left.
-- [x] **Text Persistence (`livros.txt`)**: Semicolon-delimited (`;`) parsing via `strtok` (supports `\r\n` and `\n`).
-- [x] **Binary Persistence (`livros.dat`)**: Direct struct array serialization (`fwrite` / `fread`) with automatic loading at startup.
-- [x] **Reports & CSV Export**: Total count, oldest/newest books, per-category breakdown (`calloc`), and UTF-8 BOM `.csv` export (`data/relatorio.csv`).
-- [ ] **Bonus Enhancements**: User login authentication (`usuarios.txt`).
-
----
-
-### 🚀 Compilation & Execution
+## Compilação e Execução
 
 ```bash
-make                   # Compile the project
+make                   # Compila o projeto
 
-./bibliotecalms        # Linux / macOS (or 'bibliotecalms.exe' on Windows)
+./bibliotecalms        # Linux / macOS (ou 'bibliotecalms.exe' no Windows)
 
-make clean             # Remove binaries and object files
+make clean             # Remove binários e arquivos objeto
 ```
-
 ---
 
-### 🏗️ Project Architecture
-
-```text
-library-management-system/
-├── include/               
-│   ├── livro.h            # Book struct (id, titulo, autor, ano, categoria) & display
-│   ├── vetor.h            # Dynamic vector, searches, Merge Sort & reports
-│   ├── arquivo.h          # File path macros & persistence/CSV prototypes
-│   └── util.h             # Buffer/whitespace cleanup & safe input validation
-├── src/                   
-│   ├── main.c             # UTF-8 setup, initial auto-load & main menu loop
-│   ├── livro.c            # Book constructor & formatted card output
-│   ├── vetor.c            # Heap management, searches & Merge Sort
-│   ├── arquivo.c          # .txt / .dat reader-writer & .csv exporter
-│   └── util.c             # Cross-platform screen clear/pause & safe readers
-├── data/                  
-│   ├── title.txt          # Startup ASCII banner
-│   ├── livros.txt         # Text database (ID;Title;Author;Year;Category)
-│   ├── livros.dat         # Binary database
-│   └── relatorio.csv      # Exported statistical report (UTF-8 BOM)
-├── Makefile               # Cross-platform build & cleanup rules
-└── README.md              # Documentation
-```
-
-> [!NOTE]
-> **Text Database Format (`data/livros.txt`):** `1;Crime e Castigo;Fiódor Dostoiévski;1866;Romance Psicológico`
-
----
-
-### 📋 Main Menu Overview
-
-| Option | Feature | Implementation Details | Status |
-| :---: | :--- | :--- | :---: |
-| **`[1]`** | **Register Book** | Reads fields, validates inputs, and blocks duplicate IDs | ✅ |
-| **`[2]`** | **List Books** | Recursive **Merge Sort** by Title (A–Z) or Year | ✅ |
-| **`[3]`** | **Search Books** | Case-insensitive partial match (Title, Author, or Category) | ✅ |
-| **`[4]`** | **Remove Book by ID** | Deletes record by ID and shifts remaining elements | ✅ |
-| **`[5]`** | **Save to Text** | Exports current catalog to `data/livros.txt` | ✅ |
-| **`[6]`** | **Save to Binary** | Writes raw struct array directly to `data/livros.dat` | ✅ |
-| **`[7]`** | **Load from Text** | Safely replaces memory and reloads `data/livros.txt` | ✅ |
-| **`[8]`** | **Load from Binary** | Safely replaces memory and reloads `data/livros.dat` | ✅ |
-| **`[9]`** | **Generate Report** | Displays statistics in terminal and exports to `data/relatorio.csv` | ✅ |
-| **`[0]`** | **Exit** | Prompts to save before freeing memory (`liberar`) | ✅ |
-
----
-
-### 👥 Authors
-
-Developed collaboratively for **Computer Programming I**:
-
-* **Vinícius ([@vinicius133](https://github.com/vinicius133))** — Main loop & UTF-8 setup (`main`), input/buffer utilities (`util`), persistence & CSV export (`arquivo`), and `Makefile`.
-* **José ([@Devze2612](https://github.com/Devze2612))** — Book struct & display (`livro`), dynamic array (`vetor`), Merge Sort, search filters, and reports.
-
-</details>
-
----
-
-## ✨ Funcionalidades
+## Funcionalidades
 
 - [x] **UTF-8 Multiplataforma**: Configuração de codificação de console para Windows (`SetConsoleCP`) e Linux (`setlocale`).
 - [x] **Vetor Dinâmico (`VetorLivros`)**: Capacidade inicial de 10 elementos (`malloc`), redimensionamento automático via `realloc` e liberação segura (`free`).
@@ -121,19 +41,7 @@ Developed collaboratively for **Computer Programming I**:
 
 ---
 
-## 🚀 Compilação e Execução
-
-```bash
-make                   # Compila o projeto
-
-./bibliotecalms        # Linux / macOS (ou 'bibliotecalms.exe' no Windows)
-
-make clean             # Remove binários e arquivos objeto
-```
-
----
-
-## 🏗️ Arquitetura do Projeto
+## Arquitetura do Projeto
 
 ```text
 library-management-system/
@@ -162,7 +70,7 @@ library-management-system/
 
 ---
 
-## 📋 Visão Geral do Menu Principal
+## Visão Geral do Menu Principal
 
 | Opção | Funcionalidade | Detalhes de Implementação | Status |
 | :---: | :--- | :--- | :---: |
@@ -179,7 +87,7 @@ library-management-system/
 
 ---
 
-## 👥 Autores
+## Autores
 
 Desenvolvido colaborativamente para **Programação de Computadores I**:
 
