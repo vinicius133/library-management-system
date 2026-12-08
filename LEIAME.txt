@@ -4,137 +4,101 @@ SISTEMA DE GERENCIAMENTO DE BIBLIOTECA (LMS)
 
 Repositorio: https://github.com/vinicius133/library-management-system
 
-Projeto Final de Programacao de Computadores I.
-Sistema de Gerenciamento de Biblioteca modular escrito em C, com alocacao
-dinamica na heap, merge sort recursivo, sanitizacao de entradas e persistencia
-em arquivos texto e binario em interface de linha de comando com suporte UTF-8.
-
 
 --------------------------------------------------------------------------------
 1. COMPILACAO E EXECUCAO
 --------------------------------------------------------------------------------
+Pre-requisitos: compilador gcc e utilitario Make instalados
 
-Pre-requisitos (ter o make e o gcc instalados):
+  - Windows: winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT
 
-  * Windows (via PowerShell):
-    winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT
-    (Reinicie o terminal apos a instalacao)
-
-  * Linux (Ubuntu/Debian):
-    sudo apt update && sudo apt install -y build-essential
-
-Compilando e rodando (execute na pasta raiz do projeto):
-
-  cd <caminho para>/library-management-system/
-  make                   -> Compila todo o projeto e gera o executavel
-  ./bibliotecalms        -> Executa no Linux (ou bibliotecalms.exe no Windows)
-  make clean             -> Remove os arquivos objeto (.o) e o executavel
-
-Credenciais de acesso padrao:
-Na primeira execucao, o sistema cria automaticamente o arquivo binario de
-autenticacao (data/usuarios.dat) com o administrador padrao:
-
-  Usuario : admin
-  Senha   : 1234
+  - Linux: sudo apt update && sudo apt install -y build-essential
 
 
---------------------------------------------------------------------------------
-2. FUNCIONALIDADES IMPLEMENTADAS
---------------------------------------------------------------------------------
+Comandos (executar na pasta raiz do projeto):
 
-[OK] Arquitetura modular: Divisao em main, livro, vetor, arquivo e utils,
-     acompanhada de Makefile multiplataforma e instrucoes de execucao.
+  make                 -> Compila o projeto e gera o executavel
 
-[OK] Vetor dinamico: Capacidade inicial de 10 elementos (malloc), crescimento
-     automatico via realloc, checagem de ponteiros NULL e liberacao (free).
+  bibliotecalms.exe  -> Executa o programa no windows
 
-[OK] Cadastro e sanitizacao de entrada: Leitura de strings com espacos
-     (ler_string), limpeza de buffer e espacos extras (limpar_buffer e
-     limpar_espacos), bloqueio de ';' e trava contra IDs duplicados.
+  ./bibliotecalms      -> Executa o programa no linux
 
-[OK] Listagem com merge sort recursivo: Ordena o acervo por Titulo (A-Z) ou
-     Ano usando alocacao auxiliar na heap.
+  make clean           -> Remove os arquivos objeto e o executavel
 
-[OK] Busca case-insensitive: Correspondencia parcial de substrings por
-     Titulo, Autor e Categoria, com suporte a acentos UTF-8.
 
-[OK] Remocao sem lacunas: Remove registros por ID e desloca os elementos
-     restantes para a esquerda para reorganizar o vetor.
 
-[OK] Persistencia em texto: Leitura e escrita separadas por ';' no formato
-     ID;Titulo;Autor;Ano;Categoria, incluindo base de teste com 24 livros.
+Credenciais padrao de acesso (criadas automaticamente no usuarios.dat):
 
-[OK] Persistencia em binario: Gravacao e leitura direta das structs com
-     fwrite e fread, carregamento automatico ao iniciar e opcao de salvar
-     antes de encerrar.
-
-[OK] Relatorios e exportacao CSV: Total de livros, obra mais antiga e mais
-     recente, agrupamento automatico por categoria (calloc) e exportacao
-     para data/relatorio.csv com BOM UTF-8.
-
-[OK] Interface e UTF-8 multiplataforma: Configuracao de terminal para Windows
-     e Linux e banner ASCII carregado de data/title.txt.
-
-[OK] Sistema de login: Autenticacao de usuarios na inicializacao atraves
-     do arquivo binario data/usuarios.dat (limite de 3 tentativas).
+  Usuario: admin | Senha: 1234
 
 
 --------------------------------------------------------------------------------
-3. ARQUITETURA DO PROJETO
+2. SOBRE O PROJETO
 --------------------------------------------------------------------------------
+Sistema de linha de comando em C para gerenciamento de acervo bibliografico,
+com alocacao dinamica de memoria na heap, ordenacao recursiva e persistencia
+em arquivos texto e binario.
 
-library-management-system/
-├── include/
-│   ├── livro.h            # Struct Livro, buscas case-insensitive e relatorios
-│   ├── vetor.h            # Struct VetorLivros, alocacao dinamica e merge sort
-│   ├── arquivo.h          # Caminhos, struct Usuario e prototipos de E/S
-│   └── utils.h            # Limpeza de buffer/espacos e leitura segura
-│
-├── src/
-│   ├── main.c             # Configuracao UTF-8, login, carga inicial e menu
-│   ├── livro.c            # Manipulacao de livros, buscas UTF-8 e relatorios
-│   ├── vetor.c            # Gerenciamento de memoria, remocao e merge sort
-│   ├── arquivo.c          # Persistencia (.txt/.dat), CSV e autenticacao
-│   └── utils.c            # Limpeza/pausa de tela e validacao de entradas
-│
-├── data/
-│   ├── title.txt          # Banner ASCII exibido no menu principal
-│   ├── livros.txt         # Base de dados em texto (24 livros de teste)
-│   ├── livros.dat         # Base de dados do acervo em binario
-│   ├── usuarios.dat       # Credenciais de acesso em binario
-│   └── relatorio.csv      # Relatorio estatistico exportado (UTF-8)
-│
-├── Makefile               # Regras de compilacao e limpeza multiplataforma
-├── README.md              # Documentacao formatada para o GitHub
-└── README.txt             # Guia rapido em texto puro
+Organizacao dos modulos:
+
+  - src/main.c             : Menu principal, utf-8, login e carga inicial
+
+  - src/livro.c / .h       : Struct Livro, buscas utf-8 e relatorios
+
+  - src/vetor.c / .h       : Vetor dinamico e merge sort
+
+  - src/arquivo.c / .h     : Persistencia, csv e autenticacao
+
+  - src/utils.c / .h       : Sanitizacao de entradas, buffer e controle de tela
+
+  - Makefile               : Regras de compilacao e limpeza multiplataforma
 
 
---------------------------------------------------------------------------------
-4. MENU PRINCIPAL
---------------------------------------------------------------------------------
 
-[1] Cadastrar livro      -> Le os campos, valida entradas e bloqueia IDs repetidos
-[2] Listar livros        -> Ordena via merge sort recursivo por titulo ou ano
-[3] Buscar livros        -> Busca parcial case-insensitive (titulo/autor/cat.)
-[4] Remover livro por ID -> Remove o registro pelo ID e reorganiza o vetor
-[5] Salvar em texto      -> Exporta o acervo para data/livros.txt
-[6] Salvar em binario    -> Grava o array de structs em data/livros.dat
-[7] Carregar de texto    -> Substitui o acervo a partir de data/livros.txt
-[8] Carregar binario     -> Substitui o acervo a partir de data/livros.dat
-[9] Gerar relatorio      -> Exibe estatisticas e exporta para data/relatorio.csv
-[0] Sair                 -> Pergunta se deseja salvar antes de liberar memoria
+Arquivos de dados (pasta data/) e uso:
+
+  - data/livros.txt        : Dados em texto
+
+  - data/livros.dat        : Dados em binario (carrega primeiro ao iniciar
+                                   caso não exista ou vazia, carrega livros.txt)
+
+  - data/usuarios.dat      : Credenciais de login
+
+  - data/relatorio.csv     : Relatorio exportado pela opcao [9] do menu
+
+  - data/title.txt         : Banner ASCII exibido no menu principal
+
+  - Regras de entrada      : id > 0, ano entre 1 e 2026 e caractere ';' bloqueado nas strings
 
 
 --------------------------------------------------------------------------------
-5. AUTORES
+3. REQUISITOS IMPLEMENTADOS
 --------------------------------------------------------------------------------
 
-* Vinicius (https://github.com/vinicius133)
-  Loop principal e configuracao UTF-8 (main), utilitarios de entrada e buffer
-  (utils), persistencia, exportacao CSV e autenticacao (arquivo), Makefile e
-  documentacao (README).
+Requisito / Bonus                     | Implementacao (Menu / Modulo)
 
-* Jose (https://github.com/Devze2612)
-  Struct e exibicao de livros, filtros de busca e relatorios (livro), vetor
-  dinamico e merge sort recursivo (vetor).
+--------------------------------------|-----------------------------------------
+
+Cadastro e bloqueio de ID duplicado   | Opcao [1] | main.c, vetor.c
+
+Leitura de strings e limpeza espacos  | Opcoes [1],[3] | utils.c (ler_string)
+
+Listagem e ordenacao (titulo e ano)   | Opcao [2] | vetor.c (Merge Sort rec.)
+
+Busca parcial (titulo/autor/cat.)     | Opcao [3] | livro.c (case-insensitive)
+
+Remocao por ID e reorganizacao        | Opcao [4] | vetor.c (remover_livro)
+
+Persistencia em texto (.txt)          | Opcoes [5],[7],[0] | arquivo.c
+
+Persistencia em binario (.dat)        | Opcoes [6],[8],[0] | arquivo.c
+
+Relatorios e agrupamento categorias   | Opcao [9] | livro.c (gerar_relatorios)
+
+Exportacao de relatorio em CSV        | Opcao [9] | arquivo.c (relatorio_csv)
+
+Vetor dinamico (malloc/realloc/free)  | Todo o sistema | vetor.c
+
+Sistema de login (usuarios.dat)       | Inicializacao | arquivo.c
+
 ================================================================================

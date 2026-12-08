@@ -53,8 +53,6 @@ void ler_string(char *destino, int tamanho) {
             }
 
             return; // sai do loop só se não tiver vazio e não tiver ';'
-        } else {
-            exit(0); //se fgets retornou null encerra o programa
         }
     }
 }
