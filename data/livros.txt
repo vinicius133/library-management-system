@@ -14,7 +14,7 @@
 9;Frankenstein;Mary Shelley;1818;Terror Gótico
 777;O Conde de Monte Cristo;Alexandre Dumas;1846;Aventura
 20;O Guia do Mochileiro das Galáxias;Douglas Adams;1979;Ficção Científica
-0;O Hobbit;J. R. R. Tolkien;1937;Fantasia
+31;O Hobbit;J. R. R. Tolkien;1937;Fantasia
 8;O Nome do Vento;Patrick Rothfuss;2007;Fantasia
 6;O Pequeno Príncipe;Antoine de Saint-Exupéry;1943;Fábula
 13;O Retrato de Dorian Gray;Oscar Wilde;1890;Romance Gótico
