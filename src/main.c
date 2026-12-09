@@ -246,7 +246,7 @@ int main(){
                 VetorLivros temp;       //cria uma struct temporária de biblioteca chamada temp
                 inicializar(&temp, 10);     //inicializa ela com 10 espaços pra livros
 
-                if (carregar_texto(&temp) == 1) {       //execução de função e checagem no if na mesma linha. se conseguir carregar:
+                if (carregar_texto(&temp) == 1) {       //execução de função e checagem no if na mesma linha. carrega no temp pra checar se carregar deu certo e SÓ dps joga pra biblioteca. se conseguir carregar:
                     liberar(&biblioteca);       //limpa a biblioteca real do programa
                     biblioteca = temp;          // passa a temp pra biblioteca do programa
                     printf("Dados carregados com sucesso! (total: %d livros)\n", biblioteca.tamanho);
