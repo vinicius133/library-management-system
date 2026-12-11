@@ -16,7 +16,7 @@ typedef struct {
 
 
 // Declaração antecipada para não precisar incluir o vetor.h onde esta o VetorLivros 
-// - o que causaria inclusão circular 
+// - o que ia dar inclusão circular 
 struct VetorLivros;
 
 // Cria e devolve uma struct Livro já preenchida com segurança 

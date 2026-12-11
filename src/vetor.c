@@ -1,5 +1,5 @@
 #include <stdio.h>  
-#include <stdlib.h> // malloc, realloc, free e exit
+#include <stdlib.h> // malloc, realloc, fre e exit
 #include "vetor.h"
 
 // Aloca o vetor inicial na memória Heap

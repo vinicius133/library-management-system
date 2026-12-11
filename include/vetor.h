@@ -10,7 +10,7 @@ typedef struct VetorLivros {
     int capacidade;
 } VetorLivros;
 
-// Inicializa a memória do vetor usando o malloc e libera ao encerrar o programa com o free
+// Inicializa a memória do vetor usando o malloc e libera ao encerrar o programa com o fre
 void inicializar(VetorLivros *v, int capacidade_inicial);
 void liberar(VetorLivros *v);
 

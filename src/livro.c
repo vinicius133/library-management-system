@@ -40,7 +40,7 @@ static void normalizar_utf8_min(const char *src, char *dst, size_t max_len) {
 int comparar_texto_ci(const char *s1, const char *s2) {
     char b1[256], b2[256]; // cópias temporárias pra não alterar os textos originais
 
-    normalizar_utf8_min(s1, b1, sizeof(b1));*
+    normalizar_utf8_min(s1, b1, sizeof(b1));
     normalizar_utf8_min(s2, b2, sizeof(b2));
 
     // Devolve 0 se forem iguais, ou <= 0 se b1 vier antes na ordem alfabética
@@ -66,7 +66,7 @@ Livro criar_livros(int id, const char *titulo, const char *autor, int ano, const
     // Cria a struct local na Stack (neste momento os campos ainda têm lixo de memória)
     Livro novo_livro;
 
-    novo_livr// Cria a struct local na Stack (neste momento os campos ainda têm lixo de memória)
+    novo_livro.id = id;
     novo_livro.ano = ano;
 
     // Usa strncpy com (tamanho - 1) e trava o '\0' no final pra evitar invasão de memória (buffer overflow)
@@ -121,7 +121,7 @@ void buscar_por_titulo(const VetorLivros *v, const char *titulo) {
             achou = 1;
         }
     }
-    if (achou == 0)
+    if (achou == 0) {
         printf("\nNenhum livro encontrado com o título \"%s\".\n", titulo);
     }
 }
@@ -136,7 +136,7 @@ void buscar_por_autor(const VetorLivros *v, const char *autor) {
             achou = 1;
         }
     }
-    if (achou == 0)
+    if (achou == 0) {
         printf("\nNenhum livro encontrado do autor \"%s\".\n", autor);
     }
 }
@@ -151,7 +151,7 @@ void buscar_por_categoria(const VetorLivros *v, const char *categoria) {
             achou = 1;
         }
     }
-    if (achou == 0 )
+    if (achou == 0) {
         printf("\nNenhum livro encontrado na categoria \"%s\".\n", categoria);
     }
 }
@@ -171,7 +171,7 @@ void gerar_relatorios(const VetorLivros *v) {
     // 1. Quantidade total de livros 
     printf("Total de livros cadastrados: %d\n", v->tamanho);
 
-    // 2.Relatório do mais antigo e o mais recente
+    // 2. Relatório do mais antigo e o mais recente
     int idx_antigo = 0;
     int idx_recente = 0;
 
@@ -187,7 +187,7 @@ void gerar_relatorios(const VetorLivros *v) {
     printf("Livro mais antigo: \"%s\" (%d)\n", v->livros[idx_antigo].titulo, v->livros[idx_antigo].ano);
     printf("Livro mais recente: \"%s\" (%d)\n", v->livros[idx_recente].titulo, v->livros[idx_recente].ano);
 
-    // 3. Quantidade por categoria com para criar um vetor auxiliar já zerado na Heap
+    // 3. Quantidade por categoria com calloc para criar um vetor auxiliar já zerado na Heap
     printf("\nQuantidade por categoria:\n");
     int *contado = (int *)calloc(v->tamanho, sizeof(int));
     if (contado == NULL) {
