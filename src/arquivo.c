@@ -124,8 +124,9 @@ int carregar_binario(VetorLivros *v){
 
     Livro livro_temp;           //cria um struct de livro temporário para receber livro a livro
     int carregados = 0;     //contador de quantos livros validos conseguiu ler
-
-    while(fread(&livro_temp, sizeof(Livro), 1, fp) == 1){        //le os livros do arquivo direto pra livro_temp e enquanto consegue ler os livros:
+                                                                    //
+    while(fread(&livro_temp, sizeof(Livro), 1, fp) == 1){        //le os livros do arquivo direto pra livro_temp. le 1 por 1 pra deixar que o vetor va aumentando e q 
+                                                                    //nao estoure com mts livros e enquanto consegue ler os livros:
         livro_temp.titulo[sizeof(livro_temp.titulo) - 1] = '\0';
         livro_temp.autor[sizeof(livro_temp.autor) - 1] = '\0';          //garante que vai ter um \0 no final das strings pra caso o arquivo bin esteja corrompido
         livro_temp.categoria[sizeof(livro_temp.categoria) - 1] = '\0';
