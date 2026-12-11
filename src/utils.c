@@ -33,7 +33,7 @@ void limpar_espacos(char *str){
 
 void ler_string(char *destino, int tamanho) {
     while (1) {     //loop só sai pelo return da função
-        if (fgets(destino, tamanho, stdin) != NULL) {       
+        if (fgets(destino, tamanho, stdin) != NULL) {    
             if (strchr(destino, '\n') == NULL) {        //checa se tem enter na string
                 limpar_buffer();        //se não tiver o usuario extrapolou o tamanho da string por isso limpa o buffer
             } else {        //se tiver enter então o texto está inteiro na string

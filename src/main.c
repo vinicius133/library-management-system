@@ -93,6 +93,12 @@ int main(){
                     id_cadastro = ler_inteiro();
                 }
 
+                if (buscar_por_id(&biblioteca, id_cadastro) != -1) {        //usa o buscar_por_id pra ver se o id já existe antes de cadastrar de fato tudo e ver o erro lá na frente
+                    printf("Já existe um livro cadastrado com o ID %d.\n", id_cadastro);
+                    pausar_tela();
+                    break;
+                }
+
                 printf(" ▸ Título: ");
                 ler_string(titulo, 100);            //le a string usando essa função que limpa espaços, tira \n e limpa buffer
 
